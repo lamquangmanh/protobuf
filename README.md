@@ -5,6 +5,37 @@ This repository is the single source of truth for protobuf schemas used by:
 - NodeJS applications (e.g. demo-bff)
 - Golang applications (e.g. go-api)
 
+## Menu contract update
+
+Local version `0.0.45` adds optional `MenuItemData.description` at field 8
+and `MenuService.ReorderMenuItems(parent_id, menu_ids, user_id)`. Existing
+field numbers and RPCs are retained. An omitted description on update
+preserves the stored value; an explicitly empty value clears it.
+Reordering sends all undeleted siblings, including inactive ones, and does
+not move menus between parents. Consumers need go-api migration `000018`
+and the regenerated Go/Node artifacts. The BFF's local `file:../protobuf`
+dependency can be refreshed with
+`yarn upgrade @lamquangmanh/protobuf --offline --ignore-scripts` from its
+directory; package publishing is not needed for local testing.
+
+## Current local consumers
+
+Game, permission/default-VIEW and menu contracts are implemented in both
+consumers: BFF uses `file:../protobuf`, Go replaces the generated module with
+`../protobuf/gen/go`. A changed local package is not automatically refreshed
+in the BFF's installed copy. Restart consumers after updating generated
+contracts; frontend operations/types must match the BFF schema.
+
+The public/admin game RPCs separate public fields from administrative
+audit/revision data. Menu reorder keeps existing RPC/field numbering and
+reuses `updateMenuItem` authorization at BFF.
+
+See [architecture](../ai/context/architecture.md) and
+[local runbook](../ai/context/local-development.md). Existing Buf response
+naming/reuse lint issues are recorded in
+[menu tasks](../ai/tasks/permission-based-menu/tasks.md); generation/build
+success is not a claim that the full lint baseline is clean.
+
 ## Directory layout
 
 - `proto/`: protobuf schema definitions

@@ -19,7 +19,14 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	MenuService_GetSuperMenus_FullMethodName = "/proto.menu.v1.MenuService/GetSuperMenus"
+	MenuService_GetSuperMenus_FullMethodName          = "/proto.menu.v1.MenuService/GetSuperMenus"
+	MenuService_ListMenuItems_FullMethodName          = "/proto.menu.v1.MenuService/ListMenuItems"
+	MenuService_CreateMenuItem_FullMethodName         = "/proto.menu.v1.MenuService/CreateMenuItem"
+	MenuService_UpdateMenuItem_FullMethodName         = "/proto.menu.v1.MenuService/UpdateMenuItem"
+	MenuService_DeleteMenuItem_FullMethodName         = "/proto.menu.v1.MenuService/DeleteMenuItem"
+	MenuService_ReorderMenuItems_FullMethodName       = "/proto.menu.v1.MenuService/ReorderMenuItems"
+	MenuService_GetResourceDefaultView_FullMethodName = "/proto.menu.v1.MenuService/GetResourceDefaultView"
+	MenuService_SetResourceDefaultView_FullMethodName = "/proto.menu.v1.MenuService/SetResourceDefaultView"
 )
 
 // MenuServiceClient is the client API for MenuService service.
@@ -32,6 +39,13 @@ type MenuServiceClient interface {
 	// Req example: { "user_id": "uuid" }
 	// Res example: { "super_menus": [ { "name":"...", "menus": [...] } ] }
 	GetSuperMenus(ctx context.Context, in *GetSuperMenusRequest, opts ...grpc.CallOption) (*GetSuperMenusResponse, error)
+	ListMenuItems(ctx context.Context, in *ListMenuItemsRequest, opts ...grpc.CallOption) (*ListMenuItemsResponse, error)
+	CreateMenuItem(ctx context.Context, in *CreateMenuItemRequest, opts ...grpc.CallOption) (*MenuItemResponse, error)
+	UpdateMenuItem(ctx context.Context, in *UpdateMenuItemRequest, opts ...grpc.CallOption) (*MenuItemResponse, error)
+	DeleteMenuItem(ctx context.Context, in *DeleteMenuItemRequest, opts ...grpc.CallOption) (*DeleteMenuItemResponse, error)
+	ReorderMenuItems(ctx context.Context, in *ReorderMenuItemsRequest, opts ...grpc.CallOption) (*ReorderMenuItemsResponse, error)
+	GetResourceDefaultView(ctx context.Context, in *GetResourceDefaultViewRequest, opts ...grpc.CallOption) (*ResourceDefaultViewResponse, error)
+	SetResourceDefaultView(ctx context.Context, in *SetResourceDefaultViewRequest, opts ...grpc.CallOption) (*ResourceDefaultViewResponse, error)
 }
 
 type menuServiceClient struct {
@@ -52,6 +66,76 @@ func (c *menuServiceClient) GetSuperMenus(ctx context.Context, in *GetSuperMenus
 	return out, nil
 }
 
+func (c *menuServiceClient) ListMenuItems(ctx context.Context, in *ListMenuItemsRequest, opts ...grpc.CallOption) (*ListMenuItemsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListMenuItemsResponse)
+	err := c.cc.Invoke(ctx, MenuService_ListMenuItems_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *menuServiceClient) CreateMenuItem(ctx context.Context, in *CreateMenuItemRequest, opts ...grpc.CallOption) (*MenuItemResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MenuItemResponse)
+	err := c.cc.Invoke(ctx, MenuService_CreateMenuItem_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *menuServiceClient) UpdateMenuItem(ctx context.Context, in *UpdateMenuItemRequest, opts ...grpc.CallOption) (*MenuItemResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MenuItemResponse)
+	err := c.cc.Invoke(ctx, MenuService_UpdateMenuItem_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *menuServiceClient) DeleteMenuItem(ctx context.Context, in *DeleteMenuItemRequest, opts ...grpc.CallOption) (*DeleteMenuItemResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DeleteMenuItemResponse)
+	err := c.cc.Invoke(ctx, MenuService_DeleteMenuItem_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *menuServiceClient) ReorderMenuItems(ctx context.Context, in *ReorderMenuItemsRequest, opts ...grpc.CallOption) (*ReorderMenuItemsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ReorderMenuItemsResponse)
+	err := c.cc.Invoke(ctx, MenuService_ReorderMenuItems_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *menuServiceClient) GetResourceDefaultView(ctx context.Context, in *GetResourceDefaultViewRequest, opts ...grpc.CallOption) (*ResourceDefaultViewResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ResourceDefaultViewResponse)
+	err := c.cc.Invoke(ctx, MenuService_GetResourceDefaultView_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *menuServiceClient) SetResourceDefaultView(ctx context.Context, in *SetResourceDefaultViewRequest, opts ...grpc.CallOption) (*ResourceDefaultViewResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ResourceDefaultViewResponse)
+	err := c.cc.Invoke(ctx, MenuService_SetResourceDefaultView_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // MenuServiceServer is the server API for MenuService service.
 // All implementations must embed UnimplementedMenuServiceServer
 // for forward compatibility.
@@ -62,6 +146,13 @@ type MenuServiceServer interface {
 	// Req example: { "user_id": "uuid" }
 	// Res example: { "super_menus": [ { "name":"...", "menus": [...] } ] }
 	GetSuperMenus(context.Context, *GetSuperMenusRequest) (*GetSuperMenusResponse, error)
+	ListMenuItems(context.Context, *ListMenuItemsRequest) (*ListMenuItemsResponse, error)
+	CreateMenuItem(context.Context, *CreateMenuItemRequest) (*MenuItemResponse, error)
+	UpdateMenuItem(context.Context, *UpdateMenuItemRequest) (*MenuItemResponse, error)
+	DeleteMenuItem(context.Context, *DeleteMenuItemRequest) (*DeleteMenuItemResponse, error)
+	ReorderMenuItems(context.Context, *ReorderMenuItemsRequest) (*ReorderMenuItemsResponse, error)
+	GetResourceDefaultView(context.Context, *GetResourceDefaultViewRequest) (*ResourceDefaultViewResponse, error)
+	SetResourceDefaultView(context.Context, *SetResourceDefaultViewRequest) (*ResourceDefaultViewResponse, error)
 	mustEmbedUnimplementedMenuServiceServer()
 }
 
@@ -74,6 +165,27 @@ type UnimplementedMenuServiceServer struct{}
 
 func (UnimplementedMenuServiceServer) GetSuperMenus(context.Context, *GetSuperMenusRequest) (*GetSuperMenusResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetSuperMenus not implemented")
+}
+func (UnimplementedMenuServiceServer) ListMenuItems(context.Context, *ListMenuItemsRequest) (*ListMenuItemsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListMenuItems not implemented")
+}
+func (UnimplementedMenuServiceServer) CreateMenuItem(context.Context, *CreateMenuItemRequest) (*MenuItemResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CreateMenuItem not implemented")
+}
+func (UnimplementedMenuServiceServer) UpdateMenuItem(context.Context, *UpdateMenuItemRequest) (*MenuItemResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method UpdateMenuItem not implemented")
+}
+func (UnimplementedMenuServiceServer) DeleteMenuItem(context.Context, *DeleteMenuItemRequest) (*DeleteMenuItemResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeleteMenuItem not implemented")
+}
+func (UnimplementedMenuServiceServer) ReorderMenuItems(context.Context, *ReorderMenuItemsRequest) (*ReorderMenuItemsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReorderMenuItems not implemented")
+}
+func (UnimplementedMenuServiceServer) GetResourceDefaultView(context.Context, *GetResourceDefaultViewRequest) (*ResourceDefaultViewResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetResourceDefaultView not implemented")
+}
+func (UnimplementedMenuServiceServer) SetResourceDefaultView(context.Context, *SetResourceDefaultViewRequest) (*ResourceDefaultViewResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetResourceDefaultView not implemented")
 }
 func (UnimplementedMenuServiceServer) mustEmbedUnimplementedMenuServiceServer() {}
 func (UnimplementedMenuServiceServer) testEmbeddedByValue()                     {}
@@ -114,6 +226,132 @@ func _MenuService_GetSuperMenus_Handler(srv interface{}, ctx context.Context, de
 	return interceptor(ctx, in, info, handler)
 }
 
+func _MenuService_ListMenuItems_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListMenuItemsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MenuServiceServer).ListMenuItems(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MenuService_ListMenuItems_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MenuServiceServer).ListMenuItems(ctx, req.(*ListMenuItemsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _MenuService_CreateMenuItem_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateMenuItemRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MenuServiceServer).CreateMenuItem(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MenuService_CreateMenuItem_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MenuServiceServer).CreateMenuItem(ctx, req.(*CreateMenuItemRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _MenuService_UpdateMenuItem_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateMenuItemRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MenuServiceServer).UpdateMenuItem(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MenuService_UpdateMenuItem_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MenuServiceServer).UpdateMenuItem(ctx, req.(*UpdateMenuItemRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _MenuService_DeleteMenuItem_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteMenuItemRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MenuServiceServer).DeleteMenuItem(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MenuService_DeleteMenuItem_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MenuServiceServer).DeleteMenuItem(ctx, req.(*DeleteMenuItemRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _MenuService_ReorderMenuItems_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReorderMenuItemsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MenuServiceServer).ReorderMenuItems(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MenuService_ReorderMenuItems_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MenuServiceServer).ReorderMenuItems(ctx, req.(*ReorderMenuItemsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _MenuService_GetResourceDefaultView_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetResourceDefaultViewRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MenuServiceServer).GetResourceDefaultView(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MenuService_GetResourceDefaultView_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MenuServiceServer).GetResourceDefaultView(ctx, req.(*GetResourceDefaultViewRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _MenuService_SetResourceDefaultView_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetResourceDefaultViewRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MenuServiceServer).SetResourceDefaultView(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MenuService_SetResourceDefaultView_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MenuServiceServer).SetResourceDefaultView(ctx, req.(*SetResourceDefaultViewRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // MenuService_ServiceDesc is the grpc.ServiceDesc for MenuService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -124,6 +362,34 @@ var MenuService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetSuperMenus",
 			Handler:    _MenuService_GetSuperMenus_Handler,
+		},
+		{
+			MethodName: "ListMenuItems",
+			Handler:    _MenuService_ListMenuItems_Handler,
+		},
+		{
+			MethodName: "CreateMenuItem",
+			Handler:    _MenuService_CreateMenuItem_Handler,
+		},
+		{
+			MethodName: "UpdateMenuItem",
+			Handler:    _MenuService_UpdateMenuItem_Handler,
+		},
+		{
+			MethodName: "DeleteMenuItem",
+			Handler:    _MenuService_DeleteMenuItem_Handler,
+		},
+		{
+			MethodName: "ReorderMenuItems",
+			Handler:    _MenuService_ReorderMenuItems_Handler,
+		},
+		{
+			MethodName: "GetResourceDefaultView",
+			Handler:    _MenuService_GetResourceDefaultView_Handler,
+		},
+		{
+			MethodName: "SetResourceDefaultView",
+			Handler:    _MenuService_SetResourceDefaultView_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

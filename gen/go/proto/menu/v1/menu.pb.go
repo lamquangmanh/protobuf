@@ -264,6 +264,7 @@ func (x *GetSuperMenusRequest) GetUserId() string {
 type GetSuperMenusResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	SuperMenus    []*SuperMenu           `protobuf:"bytes,1,rep,name=super_menus,json=superMenus,proto3" json:"super_menus,omitempty"`
+	Tree          []*MenuTreeNode        `protobuf:"bytes,2,rep,name=tree,proto3" json:"tree,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -305,6 +306,765 @@ func (x *GetSuperMenusResponse) GetSuperMenus() []*SuperMenu {
 	return nil
 }
 
+func (x *GetSuperMenusResponse) GetTree() []*MenuTreeNode {
+	if x != nil {
+		return x.Tree
+	}
+	return nil
+}
+
+type MenuTreeNode struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Url           string                 `protobuf:"bytes,3,opt,name=url,proto3" json:"url,omitempty"`
+	Icon          string                 `protobuf:"bytes,4,opt,name=icon,proto3" json:"icon,omitempty"`
+	Children      []*MenuTreeNode        `protobuf:"bytes,5,rep,name=children,proto3" json:"children,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MenuTreeNode) Reset() {
+	*x = MenuTreeNode{}
+	mi := &file_proto_menu_v1_menu_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MenuTreeNode) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MenuTreeNode) ProtoMessage() {}
+
+func (x *MenuTreeNode) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_menu_v1_menu_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MenuTreeNode.ProtoReflect.Descriptor instead.
+func (*MenuTreeNode) Descriptor() ([]byte, []int) {
+	return file_proto_menu_v1_menu_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *MenuTreeNode) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *MenuTreeNode) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *MenuTreeNode) GetUrl() string {
+	if x != nil {
+		return x.Url
+	}
+	return ""
+}
+
+func (x *MenuTreeNode) GetIcon() string {
+	if x != nil {
+		return x.Icon
+	}
+	return ""
+}
+
+func (x *MenuTreeNode) GetChildren() []*MenuTreeNode {
+	if x != nil {
+		return x.Children
+	}
+	return nil
+}
+
+type MenuItemData struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	ParentId      string                 `protobuf:"bytes,2,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
+	Name          string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	Icon          string                 `protobuf:"bytes,4,opt,name=icon,proto3" json:"icon,omitempty"`
+	ResourceId    string                 `protobuf:"bytes,5,opt,name=resource_id,json=resourceId,proto3" json:"resource_id,omitempty"`
+	Order         int32                  `protobuf:"varint,6,opt,name=order,proto3" json:"order,omitempty"`
+	Active        bool                   `protobuf:"varint,7,opt,name=active,proto3" json:"active,omitempty"`
+	Description   *string                `protobuf:"bytes,8,opt,name=description,proto3,oneof" json:"description,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MenuItemData) Reset() {
+	*x = MenuItemData{}
+	mi := &file_proto_menu_v1_menu_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MenuItemData) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MenuItemData) ProtoMessage() {}
+
+func (x *MenuItemData) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_menu_v1_menu_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MenuItemData.ProtoReflect.Descriptor instead.
+func (*MenuItemData) Descriptor() ([]byte, []int) {
+	return file_proto_menu_v1_menu_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *MenuItemData) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *MenuItemData) GetParentId() string {
+	if x != nil {
+		return x.ParentId
+	}
+	return ""
+}
+
+func (x *MenuItemData) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *MenuItemData) GetIcon() string {
+	if x != nil {
+		return x.Icon
+	}
+	return ""
+}
+
+func (x *MenuItemData) GetResourceId() string {
+	if x != nil {
+		return x.ResourceId
+	}
+	return ""
+}
+
+func (x *MenuItemData) GetOrder() int32 {
+	if x != nil {
+		return x.Order
+	}
+	return 0
+}
+
+func (x *MenuItemData) GetActive() bool {
+	if x != nil {
+		return x.Active
+	}
+	return false
+}
+
+func (x *MenuItemData) GetDescription() string {
+	if x != nil && x.Description != nil {
+		return *x.Description
+	}
+	return ""
+}
+
+type ListMenuItemsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListMenuItemsRequest) Reset() {
+	*x = ListMenuItemsRequest{}
+	mi := &file_proto_menu_v1_menu_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListMenuItemsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListMenuItemsRequest) ProtoMessage() {}
+
+func (x *ListMenuItemsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_menu_v1_menu_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListMenuItemsRequest.ProtoReflect.Descriptor instead.
+func (*ListMenuItemsRequest) Descriptor() ([]byte, []int) {
+	return file_proto_menu_v1_menu_proto_rawDescGZIP(), []int{7}
+}
+
+type ListMenuItemsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Items         []*MenuItemData        `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListMenuItemsResponse) Reset() {
+	*x = ListMenuItemsResponse{}
+	mi := &file_proto_menu_v1_menu_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListMenuItemsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListMenuItemsResponse) ProtoMessage() {}
+
+func (x *ListMenuItemsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_menu_v1_menu_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListMenuItemsResponse.ProtoReflect.Descriptor instead.
+func (*ListMenuItemsResponse) Descriptor() ([]byte, []int) {
+	return file_proto_menu_v1_menu_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *ListMenuItemsResponse) GetItems() []*MenuItemData {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+type CreateMenuItemRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Item          *MenuItemData          `protobuf:"bytes,1,opt,name=item,proto3" json:"item,omitempty"`
+	UserId        string                 `protobuf:"bytes,2,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateMenuItemRequest) Reset() {
+	*x = CreateMenuItemRequest{}
+	mi := &file_proto_menu_v1_menu_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateMenuItemRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateMenuItemRequest) ProtoMessage() {}
+
+func (x *CreateMenuItemRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_menu_v1_menu_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateMenuItemRequest.ProtoReflect.Descriptor instead.
+func (*CreateMenuItemRequest) Descriptor() ([]byte, []int) {
+	return file_proto_menu_v1_menu_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *CreateMenuItemRequest) GetItem() *MenuItemData {
+	if x != nil {
+		return x.Item
+	}
+	return nil
+}
+
+func (x *CreateMenuItemRequest) GetUserId() string {
+	if x != nil {
+		return x.UserId
+	}
+	return ""
+}
+
+type UpdateMenuItemRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Item          *MenuItemData          `protobuf:"bytes,1,opt,name=item,proto3" json:"item,omitempty"`
+	UserId        string                 `protobuf:"bytes,2,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateMenuItemRequest) Reset() {
+	*x = UpdateMenuItemRequest{}
+	mi := &file_proto_menu_v1_menu_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateMenuItemRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateMenuItemRequest) ProtoMessage() {}
+
+func (x *UpdateMenuItemRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_menu_v1_menu_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateMenuItemRequest.ProtoReflect.Descriptor instead.
+func (*UpdateMenuItemRequest) Descriptor() ([]byte, []int) {
+	return file_proto_menu_v1_menu_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *UpdateMenuItemRequest) GetItem() *MenuItemData {
+	if x != nil {
+		return x.Item
+	}
+	return nil
+}
+
+func (x *UpdateMenuItemRequest) GetUserId() string {
+	if x != nil {
+		return x.UserId
+	}
+	return ""
+}
+
+type MenuItemResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Item          *MenuItemData          `protobuf:"bytes,1,opt,name=item,proto3" json:"item,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MenuItemResponse) Reset() {
+	*x = MenuItemResponse{}
+	mi := &file_proto_menu_v1_menu_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MenuItemResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MenuItemResponse) ProtoMessage() {}
+
+func (x *MenuItemResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_menu_v1_menu_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MenuItemResponse.ProtoReflect.Descriptor instead.
+func (*MenuItemResponse) Descriptor() ([]byte, []int) {
+	return file_proto_menu_v1_menu_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *MenuItemResponse) GetItem() *MenuItemData {
+	if x != nil {
+		return x.Item
+	}
+	return nil
+}
+
+type DeleteMenuItemRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	UserId        string                 `protobuf:"bytes,2,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteMenuItemRequest) Reset() {
+	*x = DeleteMenuItemRequest{}
+	mi := &file_proto_menu_v1_menu_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteMenuItemRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteMenuItemRequest) ProtoMessage() {}
+
+func (x *DeleteMenuItemRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_menu_v1_menu_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteMenuItemRequest.ProtoReflect.Descriptor instead.
+func (*DeleteMenuItemRequest) Descriptor() ([]byte, []int) {
+	return file_proto_menu_v1_menu_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *DeleteMenuItemRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *DeleteMenuItemRequest) GetUserId() string {
+	if x != nil {
+		return x.UserId
+	}
+	return ""
+}
+
+type DeleteMenuItemResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Success       bool                   `protobuf:"varint,1,opt,name=success,proto3" json:"success,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteMenuItemResponse) Reset() {
+	*x = DeleteMenuItemResponse{}
+	mi := &file_proto_menu_v1_menu_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteMenuItemResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteMenuItemResponse) ProtoMessage() {}
+
+func (x *DeleteMenuItemResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_menu_v1_menu_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteMenuItemResponse.ProtoReflect.Descriptor instead.
+func (*DeleteMenuItemResponse) Descriptor() ([]byte, []int) {
+	return file_proto_menu_v1_menu_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *DeleteMenuItemResponse) GetSuccess() bool {
+	if x != nil {
+		return x.Success
+	}
+	return false
+}
+
+type ReorderMenuItemsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ParentId      string                 `protobuf:"bytes,1,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
+	MenuIds       []string               `protobuf:"bytes,2,rep,name=menu_ids,json=menuIds,proto3" json:"menu_ids,omitempty"`
+	UserId        string                 `protobuf:"bytes,3,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReorderMenuItemsRequest) Reset() {
+	*x = ReorderMenuItemsRequest{}
+	mi := &file_proto_menu_v1_menu_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReorderMenuItemsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReorderMenuItemsRequest) ProtoMessage() {}
+
+func (x *ReorderMenuItemsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_menu_v1_menu_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReorderMenuItemsRequest.ProtoReflect.Descriptor instead.
+func (*ReorderMenuItemsRequest) Descriptor() ([]byte, []int) {
+	return file_proto_menu_v1_menu_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *ReorderMenuItemsRequest) GetParentId() string {
+	if x != nil {
+		return x.ParentId
+	}
+	return ""
+}
+
+func (x *ReorderMenuItemsRequest) GetMenuIds() []string {
+	if x != nil {
+		return x.MenuIds
+	}
+	return nil
+}
+
+func (x *ReorderMenuItemsRequest) GetUserId() string {
+	if x != nil {
+		return x.UserId
+	}
+	return ""
+}
+
+type ReorderMenuItemsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Success       bool                   `protobuf:"varint,1,opt,name=success,proto3" json:"success,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReorderMenuItemsResponse) Reset() {
+	*x = ReorderMenuItemsResponse{}
+	mi := &file_proto_menu_v1_menu_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReorderMenuItemsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReorderMenuItemsResponse) ProtoMessage() {}
+
+func (x *ReorderMenuItemsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_menu_v1_menu_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReorderMenuItemsResponse.ProtoReflect.Descriptor instead.
+func (*ReorderMenuItemsResponse) Descriptor() ([]byte, []int) {
+	return file_proto_menu_v1_menu_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *ReorderMenuItemsResponse) GetSuccess() bool {
+	if x != nil {
+		return x.Success
+	}
+	return false
+}
+
+type GetResourceDefaultViewRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ResourceId    string                 `protobuf:"bytes,1,opt,name=resource_id,json=resourceId,proto3" json:"resource_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetResourceDefaultViewRequest) Reset() {
+	*x = GetResourceDefaultViewRequest{}
+	mi := &file_proto_menu_v1_menu_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetResourceDefaultViewRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetResourceDefaultViewRequest) ProtoMessage() {}
+
+func (x *GetResourceDefaultViewRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_menu_v1_menu_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetResourceDefaultViewRequest.ProtoReflect.Descriptor instead.
+func (*GetResourceDefaultViewRequest) Descriptor() ([]byte, []int) {
+	return file_proto_menu_v1_menu_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *GetResourceDefaultViewRequest) GetResourceId() string {
+	if x != nil {
+		return x.ResourceId
+	}
+	return ""
+}
+
+type SetResourceDefaultViewRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ResourceId    string                 `protobuf:"bytes,1,opt,name=resource_id,json=resourceId,proto3" json:"resource_id,omitempty"`
+	ActionId      string                 `protobuf:"bytes,2,opt,name=action_id,json=actionId,proto3" json:"action_id,omitempty"`
+	UserId        string                 `protobuf:"bytes,3,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetResourceDefaultViewRequest) Reset() {
+	*x = SetResourceDefaultViewRequest{}
+	mi := &file_proto_menu_v1_menu_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetResourceDefaultViewRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetResourceDefaultViewRequest) ProtoMessage() {}
+
+func (x *SetResourceDefaultViewRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_menu_v1_menu_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetResourceDefaultViewRequest.ProtoReflect.Descriptor instead.
+func (*SetResourceDefaultViewRequest) Descriptor() ([]byte, []int) {
+	return file_proto_menu_v1_menu_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *SetResourceDefaultViewRequest) GetResourceId() string {
+	if x != nil {
+		return x.ResourceId
+	}
+	return ""
+}
+
+func (x *SetResourceDefaultViewRequest) GetActionId() string {
+	if x != nil {
+		return x.ActionId
+	}
+	return ""
+}
+
+func (x *SetResourceDefaultViewRequest) GetUserId() string {
+	if x != nil {
+		return x.UserId
+	}
+	return ""
+}
+
+type ResourceDefaultViewResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ActionId      string                 `protobuf:"bytes,1,opt,name=action_id,json=actionId,proto3" json:"action_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResourceDefaultViewResponse) Reset() {
+	*x = ResourceDefaultViewResponse{}
+	mi := &file_proto_menu_v1_menu_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResourceDefaultViewResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResourceDefaultViewResponse) ProtoMessage() {}
+
+func (x *ResourceDefaultViewResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_menu_v1_menu_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResourceDefaultViewResponse.ProtoReflect.Descriptor instead.
+func (*ResourceDefaultViewResponse) Descriptor() ([]byte, []int) {
+	return file_proto_menu_v1_menu_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *ResourceDefaultViewResponse) GetActionId() string {
+	if x != nil {
+		return x.ActionId
+	}
+	return ""
+}
+
 var File_proto_menu_v1_menu_proto protoreflect.FileDescriptor
 
 const file_proto_menu_v1_menu_proto_rawDesc = "" +
@@ -327,12 +1087,69 @@ const file_proto_menu_v1_menu_proto_rawDesc = "" +
 	"\x05menus\x18\x05 \x03(\v2\x13.proto.menu.v1.MenuR\x05menusB\a\n" +
 	"\x05_icon\"/\n" +
 	"\x14GetSuperMenusRequest\x12\x17\n" +
-	"\auser_id\x18\x01 \x01(\tR\x06userId\"R\n" +
+	"\auser_id\x18\x01 \x01(\tR\x06userId\"\x83\x01\n" +
 	"\x15GetSuperMenusResponse\x129\n" +
 	"\vsuper_menus\x18\x01 \x03(\v2\x18.proto.menu.v1.SuperMenuR\n" +
-	"superMenus2k\n" +
+	"superMenus\x12/\n" +
+	"\x04tree\x18\x02 \x03(\v2\x1b.proto.menu.v1.MenuTreeNodeR\x04tree\"\x91\x01\n" +
+	"\fMenuTreeNode\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x10\n" +
+	"\x03url\x18\x03 \x01(\tR\x03url\x12\x12\n" +
+	"\x04icon\x18\x04 \x01(\tR\x04icon\x127\n" +
+	"\bchildren\x18\x05 \x03(\v2\x1b.proto.menu.v1.MenuTreeNodeR\bchildren\"\xe9\x01\n" +
+	"\fMenuItemData\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1b\n" +
+	"\tparent_id\x18\x02 \x01(\tR\bparentId\x12\x12\n" +
+	"\x04name\x18\x03 \x01(\tR\x04name\x12\x12\n" +
+	"\x04icon\x18\x04 \x01(\tR\x04icon\x12\x1f\n" +
+	"\vresource_id\x18\x05 \x01(\tR\n" +
+	"resourceId\x12\x14\n" +
+	"\x05order\x18\x06 \x01(\x05R\x05order\x12\x16\n" +
+	"\x06active\x18\a \x01(\bR\x06active\x12%\n" +
+	"\vdescription\x18\b \x01(\tH\x00R\vdescription\x88\x01\x01B\x0e\n" +
+	"\f_description\"\x16\n" +
+	"\x14ListMenuItemsRequest\"J\n" +
+	"\x15ListMenuItemsResponse\x121\n" +
+	"\x05items\x18\x01 \x03(\v2\x1b.proto.menu.v1.MenuItemDataR\x05items\"a\n" +
+	"\x15CreateMenuItemRequest\x12/\n" +
+	"\x04item\x18\x01 \x01(\v2\x1b.proto.menu.v1.MenuItemDataR\x04item\x12\x17\n" +
+	"\auser_id\x18\x02 \x01(\tR\x06userId\"a\n" +
+	"\x15UpdateMenuItemRequest\x12/\n" +
+	"\x04item\x18\x01 \x01(\v2\x1b.proto.menu.v1.MenuItemDataR\x04item\x12\x17\n" +
+	"\auser_id\x18\x02 \x01(\tR\x06userId\"C\n" +
+	"\x10MenuItemResponse\x12/\n" +
+	"\x04item\x18\x01 \x01(\v2\x1b.proto.menu.v1.MenuItemDataR\x04item\"@\n" +
+	"\x15DeleteMenuItemRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x17\n" +
+	"\auser_id\x18\x02 \x01(\tR\x06userId\"2\n" +
+	"\x16DeleteMenuItemResponse\x12\x18\n" +
+	"\asuccess\x18\x01 \x01(\bR\asuccess\"j\n" +
+	"\x17ReorderMenuItemsRequest\x12\x1b\n" +
+	"\tparent_id\x18\x01 \x01(\tR\bparentId\x12\x19\n" +
+	"\bmenu_ids\x18\x02 \x03(\tR\amenuIds\x12\x17\n" +
+	"\auser_id\x18\x03 \x01(\tR\x06userId\"4\n" +
+	"\x18ReorderMenuItemsResponse\x12\x18\n" +
+	"\asuccess\x18\x01 \x01(\bR\asuccess\"@\n" +
+	"\x1dGetResourceDefaultViewRequest\x12\x1f\n" +
+	"\vresource_id\x18\x01 \x01(\tR\n" +
+	"resourceId\"v\n" +
+	"\x1dSetResourceDefaultViewRequest\x12\x1f\n" +
+	"\vresource_id\x18\x01 \x01(\tR\n" +
+	"resourceId\x12\x1b\n" +
+	"\taction_id\x18\x02 \x01(\tR\bactionId\x12\x17\n" +
+	"\auser_id\x18\x03 \x01(\tR\x06userId\":\n" +
+	"\x1bResourceDefaultViewResponse\x12\x1b\n" +
+	"\taction_id\x18\x01 \x01(\tR\bactionId2\xb3\x06\n" +
 	"\vMenuService\x12\\\n" +
-	"\rGetSuperMenus\x12#.proto.menu.v1.GetSuperMenusRequest\x1a$.proto.menu.v1.GetSuperMenusResponse\"\x00B\xb2\x01\n" +
+	"\rGetSuperMenus\x12#.proto.menu.v1.GetSuperMenusRequest\x1a$.proto.menu.v1.GetSuperMenusResponse\"\x00\x12\\\n" +
+	"\rListMenuItems\x12#.proto.menu.v1.ListMenuItemsRequest\x1a$.proto.menu.v1.ListMenuItemsResponse\"\x00\x12Y\n" +
+	"\x0eCreateMenuItem\x12$.proto.menu.v1.CreateMenuItemRequest\x1a\x1f.proto.menu.v1.MenuItemResponse\"\x00\x12Y\n" +
+	"\x0eUpdateMenuItem\x12$.proto.menu.v1.UpdateMenuItemRequest\x1a\x1f.proto.menu.v1.MenuItemResponse\"\x00\x12_\n" +
+	"\x0eDeleteMenuItem\x12$.proto.menu.v1.DeleteMenuItemRequest\x1a%.proto.menu.v1.DeleteMenuItemResponse\"\x00\x12e\n" +
+	"\x10ReorderMenuItems\x12&.proto.menu.v1.ReorderMenuItemsRequest\x1a'.proto.menu.v1.ReorderMenuItemsResponse\"\x00\x12t\n" +
+	"\x16GetResourceDefaultView\x12,.proto.menu.v1.GetResourceDefaultViewRequest\x1a*.proto.menu.v1.ResourceDefaultViewResponse\"\x00\x12t\n" +
+	"\x16SetResourceDefaultView\x12,.proto.menu.v1.SetResourceDefaultViewRequest\x1a*.proto.menu.v1.ResourceDefaultViewResponse\"\x00B\xb2\x01\n" +
 	"\x11com.proto.menu.v1B\tMenuProtoP\x01Z<github.com/lamquangmanh/protobuf/gen/go/proto/menu/v1;menuv1\xa2\x02\x03PMX\xaa\x02\rProto.Menu.V1\xca\x02\rProto\\Menu\\V1\xe2\x02\x19Proto\\Menu\\V1\\GPBMetadata\xea\x02\x0fProto::Menu::V1b\x06proto3"
 
 var (
@@ -347,25 +1164,59 @@ func file_proto_menu_v1_menu_proto_rawDescGZIP() []byte {
 	return file_proto_menu_v1_menu_proto_rawDescData
 }
 
-var file_proto_menu_v1_menu_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
+var file_proto_menu_v1_menu_proto_msgTypes = make([]protoimpl.MessageInfo, 19)
 var file_proto_menu_v1_menu_proto_goTypes = []any{
-	(*SubMenu)(nil),               // 0: proto.menu.v1.SubMenu
-	(*Menu)(nil),                  // 1: proto.menu.v1.Menu
-	(*SuperMenu)(nil),             // 2: proto.menu.v1.SuperMenu
-	(*GetSuperMenusRequest)(nil),  // 3: proto.menu.v1.GetSuperMenusRequest
-	(*GetSuperMenusResponse)(nil), // 4: proto.menu.v1.GetSuperMenusResponse
+	(*SubMenu)(nil),                       // 0: proto.menu.v1.SubMenu
+	(*Menu)(nil),                          // 1: proto.menu.v1.Menu
+	(*SuperMenu)(nil),                     // 2: proto.menu.v1.SuperMenu
+	(*GetSuperMenusRequest)(nil),          // 3: proto.menu.v1.GetSuperMenusRequest
+	(*GetSuperMenusResponse)(nil),         // 4: proto.menu.v1.GetSuperMenusResponse
+	(*MenuTreeNode)(nil),                  // 5: proto.menu.v1.MenuTreeNode
+	(*MenuItemData)(nil),                  // 6: proto.menu.v1.MenuItemData
+	(*ListMenuItemsRequest)(nil),          // 7: proto.menu.v1.ListMenuItemsRequest
+	(*ListMenuItemsResponse)(nil),         // 8: proto.menu.v1.ListMenuItemsResponse
+	(*CreateMenuItemRequest)(nil),         // 9: proto.menu.v1.CreateMenuItemRequest
+	(*UpdateMenuItemRequest)(nil),         // 10: proto.menu.v1.UpdateMenuItemRequest
+	(*MenuItemResponse)(nil),              // 11: proto.menu.v1.MenuItemResponse
+	(*DeleteMenuItemRequest)(nil),         // 12: proto.menu.v1.DeleteMenuItemRequest
+	(*DeleteMenuItemResponse)(nil),        // 13: proto.menu.v1.DeleteMenuItemResponse
+	(*ReorderMenuItemsRequest)(nil),       // 14: proto.menu.v1.ReorderMenuItemsRequest
+	(*ReorderMenuItemsResponse)(nil),      // 15: proto.menu.v1.ReorderMenuItemsResponse
+	(*GetResourceDefaultViewRequest)(nil), // 16: proto.menu.v1.GetResourceDefaultViewRequest
+	(*SetResourceDefaultViewRequest)(nil), // 17: proto.menu.v1.SetResourceDefaultViewRequest
+	(*ResourceDefaultViewResponse)(nil),   // 18: proto.menu.v1.ResourceDefaultViewResponse
 }
 var file_proto_menu_v1_menu_proto_depIdxs = []int32{
-	0, // 0: proto.menu.v1.Menu.sub_menus:type_name -> proto.menu.v1.SubMenu
-	1, // 1: proto.menu.v1.SuperMenu.menus:type_name -> proto.menu.v1.Menu
-	2, // 2: proto.menu.v1.GetSuperMenusResponse.super_menus:type_name -> proto.menu.v1.SuperMenu
-	3, // 3: proto.menu.v1.MenuService.GetSuperMenus:input_type -> proto.menu.v1.GetSuperMenusRequest
-	4, // 4: proto.menu.v1.MenuService.GetSuperMenus:output_type -> proto.menu.v1.GetSuperMenusResponse
-	4, // [4:5] is the sub-list for method output_type
-	3, // [3:4] is the sub-list for method input_type
-	3, // [3:3] is the sub-list for extension type_name
-	3, // [3:3] is the sub-list for extension extendee
-	0, // [0:3] is the sub-list for field type_name
+	0,  // 0: proto.menu.v1.Menu.sub_menus:type_name -> proto.menu.v1.SubMenu
+	1,  // 1: proto.menu.v1.SuperMenu.menus:type_name -> proto.menu.v1.Menu
+	2,  // 2: proto.menu.v1.GetSuperMenusResponse.super_menus:type_name -> proto.menu.v1.SuperMenu
+	5,  // 3: proto.menu.v1.GetSuperMenusResponse.tree:type_name -> proto.menu.v1.MenuTreeNode
+	5,  // 4: proto.menu.v1.MenuTreeNode.children:type_name -> proto.menu.v1.MenuTreeNode
+	6,  // 5: proto.menu.v1.ListMenuItemsResponse.items:type_name -> proto.menu.v1.MenuItemData
+	6,  // 6: proto.menu.v1.CreateMenuItemRequest.item:type_name -> proto.menu.v1.MenuItemData
+	6,  // 7: proto.menu.v1.UpdateMenuItemRequest.item:type_name -> proto.menu.v1.MenuItemData
+	6,  // 8: proto.menu.v1.MenuItemResponse.item:type_name -> proto.menu.v1.MenuItemData
+	3,  // 9: proto.menu.v1.MenuService.GetSuperMenus:input_type -> proto.menu.v1.GetSuperMenusRequest
+	7,  // 10: proto.menu.v1.MenuService.ListMenuItems:input_type -> proto.menu.v1.ListMenuItemsRequest
+	9,  // 11: proto.menu.v1.MenuService.CreateMenuItem:input_type -> proto.menu.v1.CreateMenuItemRequest
+	10, // 12: proto.menu.v1.MenuService.UpdateMenuItem:input_type -> proto.menu.v1.UpdateMenuItemRequest
+	12, // 13: proto.menu.v1.MenuService.DeleteMenuItem:input_type -> proto.menu.v1.DeleteMenuItemRequest
+	14, // 14: proto.menu.v1.MenuService.ReorderMenuItems:input_type -> proto.menu.v1.ReorderMenuItemsRequest
+	16, // 15: proto.menu.v1.MenuService.GetResourceDefaultView:input_type -> proto.menu.v1.GetResourceDefaultViewRequest
+	17, // 16: proto.menu.v1.MenuService.SetResourceDefaultView:input_type -> proto.menu.v1.SetResourceDefaultViewRequest
+	4,  // 17: proto.menu.v1.MenuService.GetSuperMenus:output_type -> proto.menu.v1.GetSuperMenusResponse
+	8,  // 18: proto.menu.v1.MenuService.ListMenuItems:output_type -> proto.menu.v1.ListMenuItemsResponse
+	11, // 19: proto.menu.v1.MenuService.CreateMenuItem:output_type -> proto.menu.v1.MenuItemResponse
+	11, // 20: proto.menu.v1.MenuService.UpdateMenuItem:output_type -> proto.menu.v1.MenuItemResponse
+	13, // 21: proto.menu.v1.MenuService.DeleteMenuItem:output_type -> proto.menu.v1.DeleteMenuItemResponse
+	15, // 22: proto.menu.v1.MenuService.ReorderMenuItems:output_type -> proto.menu.v1.ReorderMenuItemsResponse
+	18, // 23: proto.menu.v1.MenuService.GetResourceDefaultView:output_type -> proto.menu.v1.ResourceDefaultViewResponse
+	18, // 24: proto.menu.v1.MenuService.SetResourceDefaultView:output_type -> proto.menu.v1.ResourceDefaultViewResponse
+	17, // [17:25] is the sub-list for method output_type
+	9,  // [9:17] is the sub-list for method input_type
+	9,  // [9:9] is the sub-list for extension type_name
+	9,  // [9:9] is the sub-list for extension extendee
+	0,  // [0:9] is the sub-list for field type_name
 }
 
 func init() { file_proto_menu_v1_menu_proto_init() }
@@ -375,13 +1226,14 @@ func file_proto_menu_v1_menu_proto_init() {
 	}
 	file_proto_menu_v1_menu_proto_msgTypes[1].OneofWrappers = []any{}
 	file_proto_menu_v1_menu_proto_msgTypes[2].OneofWrappers = []any{}
+	file_proto_menu_v1_menu_proto_msgTypes[6].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_menu_v1_menu_proto_rawDesc), len(file_proto_menu_v1_menu_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   5,
+			NumMessages:   19,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -22,14 +22,95 @@ export interface GetSuperMenusRequest {
 }
 export interface GetSuperMenusResponse {
     superMenus: SuperMenu[];
+    tree: MenuTreeNode[];
+}
+export interface MenuTreeNode {
+    id: string;
+    name: string;
+    url: string;
+    icon: string;
+    children: MenuTreeNode[];
+}
+export interface MenuItemData {
+    id: string;
+    parentId: string;
+    name: string;
+    icon: string;
+    resourceId: string;
+    order: number;
+    active: boolean;
+    description?: string | undefined;
+}
+export interface ListMenuItemsRequest {
+}
+export interface ListMenuItemsResponse {
+    items: MenuItemData[];
+}
+export interface CreateMenuItemRequest {
+    item: MenuItemData | undefined;
+    userId: string;
+}
+export interface UpdateMenuItemRequest {
+    item: MenuItemData | undefined;
+    userId: string;
+}
+export interface MenuItemResponse {
+    item: MenuItemData | undefined;
+}
+export interface DeleteMenuItemRequest {
+    id: string;
+    userId: string;
+}
+export interface DeleteMenuItemResponse {
+    success: boolean;
+}
+export interface ReorderMenuItemsRequest {
+    parentId: string;
+    menuIds: string[];
+    userId: string;
+}
+export interface ReorderMenuItemsResponse {
+    success: boolean;
+}
+export interface GetResourceDefaultViewRequest {
+    resourceId: string;
+}
+export interface SetResourceDefaultViewRequest {
+    resourceId: string;
+    actionId: string;
+    userId: string;
+}
+export interface ResourceDefaultViewResponse {
+    actionId: string;
 }
 export declare const SubMenu: MessageFns<SubMenu>;
 export declare const Menu: MessageFns<Menu>;
 export declare const SuperMenu: MessageFns<SuperMenu>;
 export declare const GetSuperMenusRequest: MessageFns<GetSuperMenusRequest>;
 export declare const GetSuperMenusResponse: MessageFns<GetSuperMenusResponse>;
+export declare const MenuTreeNode: MessageFns<MenuTreeNode>;
+export declare const MenuItemData: MessageFns<MenuItemData>;
+export declare const ListMenuItemsRequest: MessageFns<ListMenuItemsRequest>;
+export declare const ListMenuItemsResponse: MessageFns<ListMenuItemsResponse>;
+export declare const CreateMenuItemRequest: MessageFns<CreateMenuItemRequest>;
+export declare const UpdateMenuItemRequest: MessageFns<UpdateMenuItemRequest>;
+export declare const MenuItemResponse: MessageFns<MenuItemResponse>;
+export declare const DeleteMenuItemRequest: MessageFns<DeleteMenuItemRequest>;
+export declare const DeleteMenuItemResponse: MessageFns<DeleteMenuItemResponse>;
+export declare const ReorderMenuItemsRequest: MessageFns<ReorderMenuItemsRequest>;
+export declare const ReorderMenuItemsResponse: MessageFns<ReorderMenuItemsResponse>;
+export declare const GetResourceDefaultViewRequest: MessageFns<GetResourceDefaultViewRequest>;
+export declare const SetResourceDefaultViewRequest: MessageFns<SetResourceDefaultViewRequest>;
+export declare const ResourceDefaultViewResponse: MessageFns<ResourceDefaultViewResponse>;
 export interface MenuService {
     GetSuperMenus(request: GetSuperMenusRequest): Promise<GetSuperMenusResponse>;
+    ListMenuItems(request: ListMenuItemsRequest): Promise<ListMenuItemsResponse>;
+    CreateMenuItem(request: CreateMenuItemRequest): Promise<MenuItemResponse>;
+    UpdateMenuItem(request: UpdateMenuItemRequest): Promise<MenuItemResponse>;
+    DeleteMenuItem(request: DeleteMenuItemRequest): Promise<DeleteMenuItemResponse>;
+    ReorderMenuItems(request: ReorderMenuItemsRequest): Promise<ReorderMenuItemsResponse>;
+    GetResourceDefaultView(request: GetResourceDefaultViewRequest): Promise<ResourceDefaultViewResponse>;
+    SetResourceDefaultView(request: SetResourceDefaultViewRequest): Promise<ResourceDefaultViewResponse>;
 }
 export declare const MenuServiceServiceName = "proto.menu.v1.MenuService";
 export declare class MenuServiceClientImpl implements MenuService {
@@ -39,6 +120,13 @@ export declare class MenuServiceClientImpl implements MenuService {
         service?: string;
     });
     GetSuperMenus(request: GetSuperMenusRequest): Promise<GetSuperMenusResponse>;
+    ListMenuItems(request: ListMenuItemsRequest): Promise<ListMenuItemsResponse>;
+    CreateMenuItem(request: CreateMenuItemRequest): Promise<MenuItemResponse>;
+    UpdateMenuItem(request: UpdateMenuItemRequest): Promise<MenuItemResponse>;
+    DeleteMenuItem(request: DeleteMenuItemRequest): Promise<DeleteMenuItemResponse>;
+    ReorderMenuItems(request: ReorderMenuItemsRequest): Promise<ReorderMenuItemsResponse>;
+    GetResourceDefaultView(request: GetResourceDefaultViewRequest): Promise<ResourceDefaultViewResponse>;
+    SetResourceDefaultView(request: SetResourceDefaultViewRequest): Promise<ResourceDefaultViewResponse>;
 }
 interface Rpc {
     request(service: string, method: string, data: Uint8Array): Promise<Uint8Array>;

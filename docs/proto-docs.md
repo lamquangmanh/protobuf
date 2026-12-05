@@ -51,6 +51,33 @@
     - [ErrorItem](#proto-error-v1-ErrorItem)
     - [ErrorList](#proto-error-v1-ErrorList)
   
+- [proto/game/v1/game.proto](#proto_game_v1_game-proto)
+    - [AdminGame](#proto-game-v1-AdminGame)
+    - [CreateGameRequest](#proto-game-v1-CreateGameRequest)
+    - [CreateGameResponse](#proto-game-v1-CreateGameResponse)
+    - [DeleteGameRequest](#proto-game-v1-DeleteGameRequest)
+    - [DeleteGameResponse](#proto-game-v1-DeleteGameResponse)
+    - [GamePageRequest](#proto-game-v1-GamePageRequest)
+    - [GamePageResponse](#proto-game-v1-GamePageResponse)
+    - [GetAdminGameRequest](#proto-game-v1-GetAdminGameRequest)
+    - [GetAdminGameResponse](#proto-game-v1-GetAdminGameResponse)
+    - [GetPublicGameRequest](#proto-game-v1-GetPublicGameRequest)
+    - [GetPublicGameResponse](#proto-game-v1-GetPublicGameResponse)
+    - [ListAdminGamesRequest](#proto-game-v1-ListAdminGamesRequest)
+    - [ListAdminGamesResponse](#proto-game-v1-ListAdminGamesResponse)
+    - [ListPublicGamesRequest](#proto-game-v1-ListPublicGamesRequest)
+    - [ListPublicGamesResponse](#proto-game-v1-ListPublicGamesResponse)
+    - [PublicGame](#proto-game-v1-PublicGame)
+    - [PublicGameDetail](#proto-game-v1-PublicGameDetail)
+    - [SetGamePublicationRequest](#proto-game-v1-SetGamePublicationRequest)
+    - [SetGamePublicationResponse](#proto-game-v1-SetGamePublicationResponse)
+    - [UpdateGameRequest](#proto-game-v1-UpdateGameRequest)
+    - [UpdateGameResponse](#proto-game-v1-UpdateGameResponse)
+  
+    - [GameStatus](#proto-game-v1-GameStatus)
+  
+    - [GameService](#proto-game-v1-GameService)
+  
 - [proto/menu/v1/menu.proto](#proto_menu_v1_menu-proto)
     - [GetSuperMenusRequest](#proto-menu-v1-GetSuperMenusRequest)
     - [GetSuperMenusResponse](#proto-menu-v1-GetSuperMenusResponse)
@@ -150,23 +177,6 @@
   
     - [RoleService](#proto-role-v1-RoleService)
   
-- [proto/user_role/v1/user_role.proto](#proto_user_role_v1_user_role-proto)
-    - [CreateUserRoleData](#proto-user_role-v1-CreateUserRoleData)
-    - [CreateUserRoleRequest](#proto-user_role-v1-CreateUserRoleRequest)
-    - [CreateUserRoleResponse](#proto-user_role-v1-CreateUserRoleResponse)
-    - [DeleteUserRoleRequest](#proto-user_role-v1-DeleteUserRoleRequest)
-    - [DeleteUserRoleResponse](#proto-user_role-v1-DeleteUserRoleResponse)
-    - [GetUserRoleRequest](#proto-user_role-v1-GetUserRoleRequest)
-    - [GetUserRoleResponse](#proto-user_role-v1-GetUserRoleResponse)
-    - [GetUserRolesRequest](#proto-user_role-v1-GetUserRolesRequest)
-    - [GetUserRolesResponse](#proto-user_role-v1-GetUserRolesResponse)
-    - [UpdateUserRoleData](#proto-user_role-v1-UpdateUserRoleData)
-    - [UpdateUserRoleRequest](#proto-user_role-v1-UpdateUserRoleRequest)
-    - [UpdateUserRoleResponse](#proto-user_role-v1-UpdateUserRoleResponse)
-    - [UserRole](#proto-user_role-v1-UserRole)
-  
-    - [UserRoleService](#proto-user_role-v1-UserRoleService)
-  
 - [proto/user/v1/user.proto](#proto_user_v1_user-proto)
     - [ChangePasswordRequest](#proto-user-v1-ChangePasswordRequest)
     - [ChangePasswordResponse](#proto-user-v1-ChangePasswordResponse)
@@ -187,6 +197,23 @@
     - [UserStatus](#proto-user-v1-UserStatus)
   
     - [UserService](#proto-user-v1-UserService)
+  
+- [proto/user_role/v1/user_role.proto](#proto_user_role_v1_user_role-proto)
+    - [CreateUserRoleData](#proto-user_role-v1-CreateUserRoleData)
+    - [CreateUserRoleRequest](#proto-user_role-v1-CreateUserRoleRequest)
+    - [CreateUserRoleResponse](#proto-user_role-v1-CreateUserRoleResponse)
+    - [DeleteUserRoleRequest](#proto-user_role-v1-DeleteUserRoleRequest)
+    - [DeleteUserRoleResponse](#proto-user_role-v1-DeleteUserRoleResponse)
+    - [GetUserRoleRequest](#proto-user_role-v1-GetUserRoleRequest)
+    - [GetUserRoleResponse](#proto-user_role-v1-GetUserRoleResponse)
+    - [GetUserRolesRequest](#proto-user_role-v1-GetUserRolesRequest)
+    - [GetUserRolesResponse](#proto-user_role-v1-GetUserRolesResponse)
+    - [UpdateUserRoleData](#proto-user_role-v1-UpdateUserRoleData)
+    - [UpdateUserRoleRequest](#proto-user_role-v1-UpdateUserRoleRequest)
+    - [UpdateUserRoleResponse](#proto-user_role-v1-UpdateUserRoleResponse)
+    - [UserRole](#proto-user_role-v1-UserRole)
+  
+    - [UserRoleService](#proto-user_role-v1-UserRoleService)
   
 - [Scalar Value Types](#scalar-value-types)
 
@@ -859,6 +886,408 @@ define enum
  
 
  
+
+ 
+
+
+
+<a name="proto_game_v1_game-proto"></a>
+<p align="right"><a href="#top">Top</a></p>
+
+## proto/game/v1/game.proto
+
+
+
+<a name="proto-game-v1-AdminGame"></a>
+
+### AdminGame
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| game_id | [string](#string) |  |  |
+| name | [string](#string) |  |  |
+| slug | [string](#string) |  |  |
+| summary | [string](#string) |  |  |
+| build_key | [string](#string) |  |  |
+| display_order | [int32](#int32) |  |  |
+| status | [GameStatus](#proto-game-v1-GameStatus) |  |  |
+| revision | [int64](#int64) |  |  |
+| created_at | [string](#string) |  |  |
+| created_user_id | [string](#string) |  |  |
+| updated_at | [string](#string) |  |  |
+| updated_user_id | [string](#string) |  |  |
+
+
+
+
+
+
+<a name="proto-game-v1-CreateGameRequest"></a>
+
+### CreateGameRequest
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| name | [string](#string) |  |  |
+| slug | [string](#string) |  |  |
+| summary | [string](#string) |  |  |
+| build_key | [string](#string) |  |  |
+| display_order | [int32](#int32) |  |  |
+| actor_id | [string](#string) |  |  |
+
+
+
+
+
+
+<a name="proto-game-v1-CreateGameResponse"></a>
+
+### CreateGameResponse
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| game | [AdminGame](#proto-game-v1-AdminGame) |  |  |
+
+
+
+
+
+
+<a name="proto-game-v1-DeleteGameRequest"></a>
+
+### DeleteGameRequest
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| game_id | [string](#string) |  |  |
+| expected_revision | [int64](#int64) |  |  |
+| actor_id | [string](#string) |  |  |
+
+
+
+
+
+
+<a name="proto-game-v1-DeleteGameResponse"></a>
+
+### DeleteGameResponse
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| success | [bool](#bool) |  |  |
+
+
+
+
+
+
+<a name="proto-game-v1-GamePageRequest"></a>
+
+### GamePageRequest
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| page | [int32](#int32) | optional |  |
+| limit | [int32](#int32) | optional |  |
+| search | [string](#string) |  |  |
+
+
+
+
+
+
+<a name="proto-game-v1-GamePageResponse"></a>
+
+### GamePageResponse
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| page | [int32](#int32) |  |  |
+| limit | [int32](#int32) |  |  |
+| total_items | [int64](#int64) |  |  |
+
+
+
+
+
+
+<a name="proto-game-v1-GetAdminGameRequest"></a>
+
+### GetAdminGameRequest
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| game_id | [string](#string) |  |  |
+
+
+
+
+
+
+<a name="proto-game-v1-GetAdminGameResponse"></a>
+
+### GetAdminGameResponse
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| game | [AdminGame](#proto-game-v1-AdminGame) |  |  |
+
+
+
+
+
+
+<a name="proto-game-v1-GetPublicGameRequest"></a>
+
+### GetPublicGameRequest
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| slug | [string](#string) |  |  |
+
+
+
+
+
+
+<a name="proto-game-v1-GetPublicGameResponse"></a>
+
+### GetPublicGameResponse
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| game | [PublicGameDetail](#proto-game-v1-PublicGameDetail) |  |  |
+
+
+
+
+
+
+<a name="proto-game-v1-ListAdminGamesRequest"></a>
+
+### ListAdminGamesRequest
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| pagination | [GamePageRequest](#proto-game-v1-GamePageRequest) |  |  |
+| status | [GameStatus](#proto-game-v1-GameStatus) |  |  |
+
+
+
+
+
+
+<a name="proto-game-v1-ListAdminGamesResponse"></a>
+
+### ListAdminGamesResponse
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| games | [AdminGame](#proto-game-v1-AdminGame) | repeated |  |
+| pagination | [GamePageResponse](#proto-game-v1-GamePageResponse) |  |  |
+
+
+
+
+
+
+<a name="proto-game-v1-ListPublicGamesRequest"></a>
+
+### ListPublicGamesRequest
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| pagination | [GamePageRequest](#proto-game-v1-GamePageRequest) |  |  |
+
+
+
+
+
+
+<a name="proto-game-v1-ListPublicGamesResponse"></a>
+
+### ListPublicGamesResponse
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| games | [PublicGame](#proto-game-v1-PublicGame) | repeated |  |
+| pagination | [GamePageResponse](#proto-game-v1-GamePageResponse) |  |  |
+
+
+
+
+
+
+<a name="proto-game-v1-PublicGame"></a>
+
+### PublicGame
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| name | [string](#string) |  |  |
+| slug | [string](#string) |  |  |
+| summary | [string](#string) |  |  |
+| cover_url | [string](#string) |  |  |
+
+
+
+
+
+
+<a name="proto-game-v1-PublicGameDetail"></a>
+
+### PublicGameDetail
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| game | [PublicGame](#proto-game-v1-PublicGame) |  |  |
+| frame_url | [string](#string) |  |  |
+| mobile_supported | [bool](#bool) |  |  |
+
+
+
+
+
+
+<a name="proto-game-v1-SetGamePublicationRequest"></a>
+
+### SetGamePublicationRequest
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| game_id | [string](#string) |  |  |
+| expected_revision | [int64](#int64) |  |  |
+| target_status | [GameStatus](#proto-game-v1-GameStatus) |  |  |
+| actor_id | [string](#string) |  |  |
+
+
+
+
+
+
+<a name="proto-game-v1-SetGamePublicationResponse"></a>
+
+### SetGamePublicationResponse
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| game | [AdminGame](#proto-game-v1-AdminGame) |  |  |
+
+
+
+
+
+
+<a name="proto-game-v1-UpdateGameRequest"></a>
+
+### UpdateGameRequest
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| game_id | [string](#string) |  |  |
+| expected_revision | [int64](#int64) |  |  |
+| name | [string](#string) |  |  |
+| summary | [string](#string) |  |  |
+| build_key | [string](#string) |  |  |
+| display_order | [int32](#int32) |  |  |
+| actor_id | [string](#string) |  |  |
+
+
+
+
+
+
+<a name="proto-game-v1-UpdateGameResponse"></a>
+
+### UpdateGameResponse
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| game | [AdminGame](#proto-game-v1-AdminGame) |  |  |
+
+
+
+
+
+ 
+
+
+<a name="proto-game-v1-GameStatus"></a>
+
+### GameStatus
+
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| GAME_STATUS_UNSPECIFIED | 0 |  |
+| GAME_STATUS_DRAFT | 1 |  |
+| GAME_STATUS_PUBLISHED | 2 |  |
+
+
+ 
+
+ 
+
+
+<a name="proto-game-v1-GameService"></a>
+
+### GameService
+Service errors use gRPC status codes: InvalidArgument, NotFound,
+AlreadyExists, Aborted (stale revision), FailedPrecondition,
+Unavailable (build preflight), and Internal.
+
+| Method Name | Request Type | Response Type | Description |
+| ----------- | ------------ | ------------- | ------------|
+| ListPublicGames | [ListPublicGamesRequest](#proto-game-v1-ListPublicGamesRequest) | [ListPublicGamesResponse](#proto-game-v1-ListPublicGamesResponse) |  |
+| GetPublicGame | [GetPublicGameRequest](#proto-game-v1-GetPublicGameRequest) | [GetPublicGameResponse](#proto-game-v1-GetPublicGameResponse) |  |
+| ListAdminGames | [ListAdminGamesRequest](#proto-game-v1-ListAdminGamesRequest) | [ListAdminGamesResponse](#proto-game-v1-ListAdminGamesResponse) |  |
+| GetAdminGame | [GetAdminGameRequest](#proto-game-v1-GetAdminGameRequest) | [GetAdminGameResponse](#proto-game-v1-GetAdminGameResponse) |  |
+| CreateGame | [CreateGameRequest](#proto-game-v1-CreateGameRequest) | [CreateGameResponse](#proto-game-v1-CreateGameResponse) |  |
+| UpdateGame | [UpdateGameRequest](#proto-game-v1-UpdateGameRequest) | [UpdateGameResponse](#proto-game-v1-UpdateGameResponse) |  |
+| SetGamePublication | [SetGamePublicationRequest](#proto-game-v1-SetGamePublicationRequest) | [SetGamePublicationResponse](#proto-game-v1-SetGamePublicationResponse) |  |
+| DeleteGame | [DeleteGameRequest](#proto-game-v1-DeleteGameRequest) | [DeleteGameResponse](#proto-game-v1-DeleteGameResponse) |  |
 
  
 
@@ -2352,251 +2781,6 @@ Role service provides basic CRUD operations for roles.
 
 
 
-<a name="proto_user_role_v1_user_role-proto"></a>
-<p align="right"><a href="#top">Top</a></p>
-
-## proto/user_role/v1/user_role.proto
-
-
-
-<a name="proto-user_role-v1-CreateUserRoleData"></a>
-
-### CreateUserRoleData
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| user_id | [string](#string) |  |  |
-| role_id | [string](#string) |  |  |
-
-
-
-
-
-
-<a name="proto-user_role-v1-CreateUserRoleRequest"></a>
-
-### CreateUserRoleRequest
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| user_role | [CreateUserRoleData](#proto-user_role-v1-CreateUserRoleData) |  |  |
-| user_id | [string](#string) |  |  |
-
-
-
-
-
-
-<a name="proto-user_role-v1-CreateUserRoleResponse"></a>
-
-### CreateUserRoleResponse
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| user_role | [UserRole](#proto-user_role-v1-UserRole) |  |  |
-| errors | [proto.base.v1.ErrorMessage](#proto-base-v1-ErrorMessage) | repeated |  |
-
-
-
-
-
-
-<a name="proto-user_role-v1-DeleteUserRoleRequest"></a>
-
-### DeleteUserRoleRequest
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| user_role_id | [string](#string) |  |  |
-| user_id | [string](#string) |  |  |
-
-
-
-
-
-
-<a name="proto-user_role-v1-DeleteUserRoleResponse"></a>
-
-### DeleteUserRoleResponse
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| success | [bool](#bool) |  |  |
-| errors | [proto.base.v1.ErrorMessage](#proto-base-v1-ErrorMessage) | repeated |  |
-
-
-
-
-
-
-<a name="proto-user_role-v1-GetUserRoleRequest"></a>
-
-### GetUserRoleRequest
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| user_role_id | [string](#string) |  |  |
-
-
-
-
-
-
-<a name="proto-user_role-v1-GetUserRoleResponse"></a>
-
-### GetUserRoleResponse
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| user_role | [UserRole](#proto-user_role-v1-UserRole) |  |  |
-| errors | [proto.base.v1.ErrorMessage](#proto-base-v1-ErrorMessage) | repeated |  |
-
-
-
-
-
-
-<a name="proto-user_role-v1-GetUserRolesRequest"></a>
-
-### GetUserRolesRequest
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| pagination | [proto.base.v1.PaginationRequest](#proto-base-v1-PaginationRequest) |  |  |
-| sorts | [proto.base.v1.Sort](#proto-base-v1-Sort) | repeated |  |
-| filters | [proto.base.v1.Filter](#proto-base-v1-Filter) | repeated |  |
-
-
-
-
-
-
-<a name="proto-user_role-v1-GetUserRolesResponse"></a>
-
-### GetUserRolesResponse
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| pagination | [proto.base.v1.PaginationResponse](#proto-base-v1-PaginationResponse) |  |  |
-| data | [UserRole](#proto-user_role-v1-UserRole) | repeated |  |
-
-
-
-
-
-
-<a name="proto-user_role-v1-UpdateUserRoleData"></a>
-
-### UpdateUserRoleData
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| user_id | [string](#string) |  |  |
-| role_id | [string](#string) |  |  |
-
-
-
-
-
-
-<a name="proto-user_role-v1-UpdateUserRoleRequest"></a>
-
-### UpdateUserRoleRequest
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| user_role | [UpdateUserRoleData](#proto-user_role-v1-UpdateUserRoleData) |  |  |
-| user_id | [string](#string) |  |  |
-
-
-
-
-
-
-<a name="proto-user_role-v1-UpdateUserRoleResponse"></a>
-
-### UpdateUserRoleResponse
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| success | [bool](#bool) |  |  |
-| errors | [proto.base.v1.ErrorMessage](#proto-base-v1-ErrorMessage) | repeated |  |
-
-
-
-
-
-
-<a name="proto-user_role-v1-UserRole"></a>
-
-### UserRole
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| user_role_id | [string](#string) |  |  |
-| user_id | [string](#string) |  |  |
-| role_id | [string](#string) |  |  |
-| created_user_id | [string](#string) |  |  |
-| updated_at | [string](#string) |  |  |
-| updated_user_id | [string](#string) |  |  |
-| deleted_at | [string](#string) |  |  |
-| deleted_user_id | [string](#string) |  |  |
-| created_at | [string](#string) |  |  |
-
-
-
-
-
- 
-
- 
-
- 
-
-
-<a name="proto-user_role-v1-UserRoleService"></a>
-
-### UserRoleService
-UserRoleService: manage user role assignments
-
-| Method Name | Request Type | Response Type | Description |
-| ----------- | ------------ | ------------- | ------------|
-| GetUserRole | [GetUserRoleRequest](#proto-user_role-v1-GetUserRoleRequest) | [GetUserRoleResponse](#proto-user_role-v1-GetUserRoleResponse) | GetUserRole returns a single user_role Req example: { &#34;user_role_id&#34;: &#34;uuid&#34; } |
-| GetUserRoles | [GetUserRolesRequest](#proto-user_role-v1-GetUserRolesRequest) | [GetUserRolesResponse](#proto-user_role-v1-GetUserRolesResponse) | GetUserRoles returns paginated user_role list Req example: { &#34;pagination&#34;: { &#34;page&#34;:1, &#34;limit&#34;:10 } } |
-| CreateUserRole | [CreateUserRoleRequest](#proto-user_role-v1-CreateUserRoleRequest) | [CreateUserRoleResponse](#proto-user_role-v1-CreateUserRoleResponse) | CreateUserRole assigns a role to a user Req example: { &#34;user_role&#34;: { &#34;user_id&#34;:&#34;uuid&#34;, &#34;role_id&#34;:&#34;uuid&#34; }, &#34;user_id&#34;:&#34;uuid&#34; } |
-| UpdateUserRole | [UpdateUserRoleRequest](#proto-user_role-v1-UpdateUserRoleRequest) | [UpdateUserRoleResponse](#proto-user_role-v1-UpdateUserRoleResponse) | UpdateUserRole updates an assignment Req example: { &#34;user_role&#34;: { &#34;user_id&#34;:&#34;uuid&#34;, &#34;role_id&#34;:&#34;uuid&#34; }, &#34;user_id&#34;:&#34;uuid&#34; } |
-| DeleteUserRole | [DeleteUserRoleRequest](#proto-user_role-v1-DeleteUserRoleRequest) | [DeleteUserRoleResponse](#proto-user_role-v1-DeleteUserRoleResponse) | DeleteUserRole removes assignment Req example: { &#34;user_role_id&#34;:&#34;uuid&#34;, &#34;user_id&#34;:&#34;uuid&#34; } |
-
- 
-
-
-
 <a name="proto_user_v1_user-proto"></a>
 <p align="right"><a href="#top">Top</a></p>
 
@@ -2929,6 +3113,251 @@ UserService provides CRUD operations for users and password management.
 | UpdateUser | [UpdateUserRequest](#proto-user-v1-UpdateUserRequest) | [UpdateUserResponse](#proto-user-v1-UpdateUserResponse) | UpdateUser updates an existing user. Returns UpdateSuccess. Request example: { &#34;user&#34;: { &#34;user_id&#34;: &#34;user-1&#34;, &#34;username&#34;: &#34;newname&#34; }, &#34;user_id&#34;: &#34;admin-1&#34; } Response: { &#34;success&#34;: true, &#34;errors&#34;: [] } |
 | DeleteUser | [DeleteUserRequest](#proto-user-v1-DeleteUserRequest) | [DeleteUserResponse](#proto-user-v1-DeleteUserResponse) | DeleteUser marks a user as deleted. Request: { &#34;user_id&#34;: &#34;user-1&#34;, &#34;deleted_user_id&#34;: &#34;admin-1&#34; } Response: { &#34;success&#34;: true, &#34;errors&#34;: [] } |
 | ChangePassword | [ChangePasswordRequest](#proto-user-v1-ChangePasswordRequest) | [ChangePasswordResponse](#proto-user-v1-ChangePasswordResponse) | ChangePassword updates the user&#39;s password. Request: { &#34;user_id&#34;: &#34;user-1&#34;, &#34;password&#34;: &#34;newpass&#34; } Response: { &#34;success&#34;: true, &#34;errors&#34;: [] } |
+
+ 
+
+
+
+<a name="proto_user_role_v1_user_role-proto"></a>
+<p align="right"><a href="#top">Top</a></p>
+
+## proto/user_role/v1/user_role.proto
+
+
+
+<a name="proto-user_role-v1-CreateUserRoleData"></a>
+
+### CreateUserRoleData
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| user_id | [string](#string) |  |  |
+| role_id | [string](#string) |  |  |
+
+
+
+
+
+
+<a name="proto-user_role-v1-CreateUserRoleRequest"></a>
+
+### CreateUserRoleRequest
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| user_role | [CreateUserRoleData](#proto-user_role-v1-CreateUserRoleData) |  |  |
+| user_id | [string](#string) |  |  |
+
+
+
+
+
+
+<a name="proto-user_role-v1-CreateUserRoleResponse"></a>
+
+### CreateUserRoleResponse
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| user_role | [UserRole](#proto-user_role-v1-UserRole) |  |  |
+| errors | [proto.base.v1.ErrorMessage](#proto-base-v1-ErrorMessage) | repeated |  |
+
+
+
+
+
+
+<a name="proto-user_role-v1-DeleteUserRoleRequest"></a>
+
+### DeleteUserRoleRequest
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| user_role_id | [string](#string) |  |  |
+| user_id | [string](#string) |  |  |
+
+
+
+
+
+
+<a name="proto-user_role-v1-DeleteUserRoleResponse"></a>
+
+### DeleteUserRoleResponse
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| success | [bool](#bool) |  |  |
+| errors | [proto.base.v1.ErrorMessage](#proto-base-v1-ErrorMessage) | repeated |  |
+
+
+
+
+
+
+<a name="proto-user_role-v1-GetUserRoleRequest"></a>
+
+### GetUserRoleRequest
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| user_role_id | [string](#string) |  |  |
+
+
+
+
+
+
+<a name="proto-user_role-v1-GetUserRoleResponse"></a>
+
+### GetUserRoleResponse
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| user_role | [UserRole](#proto-user_role-v1-UserRole) |  |  |
+| errors | [proto.base.v1.ErrorMessage](#proto-base-v1-ErrorMessage) | repeated |  |
+
+
+
+
+
+
+<a name="proto-user_role-v1-GetUserRolesRequest"></a>
+
+### GetUserRolesRequest
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| pagination | [proto.base.v1.PaginationRequest](#proto-base-v1-PaginationRequest) |  |  |
+| sorts | [proto.base.v1.Sort](#proto-base-v1-Sort) | repeated |  |
+| filters | [proto.base.v1.Filter](#proto-base-v1-Filter) | repeated |  |
+
+
+
+
+
+
+<a name="proto-user_role-v1-GetUserRolesResponse"></a>
+
+### GetUserRolesResponse
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| pagination | [proto.base.v1.PaginationResponse](#proto-base-v1-PaginationResponse) |  |  |
+| data | [UserRole](#proto-user_role-v1-UserRole) | repeated |  |
+
+
+
+
+
+
+<a name="proto-user_role-v1-UpdateUserRoleData"></a>
+
+### UpdateUserRoleData
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| user_id | [string](#string) |  |  |
+| role_id | [string](#string) |  |  |
+
+
+
+
+
+
+<a name="proto-user_role-v1-UpdateUserRoleRequest"></a>
+
+### UpdateUserRoleRequest
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| user_role | [UpdateUserRoleData](#proto-user_role-v1-UpdateUserRoleData) |  |  |
+| user_id | [string](#string) |  |  |
+
+
+
+
+
+
+<a name="proto-user_role-v1-UpdateUserRoleResponse"></a>
+
+### UpdateUserRoleResponse
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| success | [bool](#bool) |  |  |
+| errors | [proto.base.v1.ErrorMessage](#proto-base-v1-ErrorMessage) | repeated |  |
+
+
+
+
+
+
+<a name="proto-user_role-v1-UserRole"></a>
+
+### UserRole
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| user_role_id | [string](#string) |  |  |
+| user_id | [string](#string) |  |  |
+| role_id | [string](#string) |  |  |
+| created_user_id | [string](#string) |  |  |
+| updated_at | [string](#string) |  |  |
+| updated_user_id | [string](#string) |  |  |
+| deleted_at | [string](#string) |  |  |
+| deleted_user_id | [string](#string) |  |  |
+| created_at | [string](#string) |  |  |
+
+
+
+
+
+ 
+
+ 
+
+ 
+
+
+<a name="proto-user_role-v1-UserRoleService"></a>
+
+### UserRoleService
+UserRoleService: manage user role assignments
+
+| Method Name | Request Type | Response Type | Description |
+| ----------- | ------------ | ------------- | ------------|
+| GetUserRole | [GetUserRoleRequest](#proto-user_role-v1-GetUserRoleRequest) | [GetUserRoleResponse](#proto-user_role-v1-GetUserRoleResponse) | GetUserRole returns a single user_role Req example: { &#34;user_role_id&#34;: &#34;uuid&#34; } |
+| GetUserRoles | [GetUserRolesRequest](#proto-user_role-v1-GetUserRolesRequest) | [GetUserRolesResponse](#proto-user_role-v1-GetUserRolesResponse) | GetUserRoles returns paginated user_role list Req example: { &#34;pagination&#34;: { &#34;page&#34;:1, &#34;limit&#34;:10 } } |
+| CreateUserRole | [CreateUserRoleRequest](#proto-user_role-v1-CreateUserRoleRequest) | [CreateUserRoleResponse](#proto-user_role-v1-CreateUserRoleResponse) | CreateUserRole assigns a role to a user Req example: { &#34;user_role&#34;: { &#34;user_id&#34;:&#34;uuid&#34;, &#34;role_id&#34;:&#34;uuid&#34; }, &#34;user_id&#34;:&#34;uuid&#34; } |
+| UpdateUserRole | [UpdateUserRoleRequest](#proto-user_role-v1-UpdateUserRoleRequest) | [UpdateUserRoleResponse](#proto-user_role-v1-UpdateUserRoleResponse) | UpdateUserRole updates an assignment Req example: { &#34;user_role&#34;: { &#34;user_id&#34;:&#34;uuid&#34;, &#34;role_id&#34;:&#34;uuid&#34; }, &#34;user_id&#34;:&#34;uuid&#34; } |
+| DeleteUserRole | [DeleteUserRoleRequest](#proto-user_role-v1-DeleteUserRoleRequest) | [DeleteUserRoleResponse](#proto-user_role-v1-DeleteUserRoleResponse) | DeleteUserRole removes assignment Req example: { &#34;user_role_id&#34;:&#34;uuid&#34;, &#34;user_id&#34;:&#34;uuid&#34; } |
 
  
 

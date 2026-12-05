@@ -31,7 +31,45 @@ message GetSuperMenusRequest {
 
 message GetSuperMenusResponse {
   repeated SuperMenu super_menus = 1;
+  repeated MenuTreeNode tree = 2;
 }
+
+message MenuTreeNode {
+  string id = 1;
+  string name = 2;
+  string url = 3;
+  string icon = 4;
+  repeated MenuTreeNode children = 5;
+}
+
+message MenuItemData {
+  string id = 1;
+  string parent_id = 2;
+  string name = 3;
+  string icon = 4;
+  string resource_id = 5;
+  int32 order = 6;
+  bool active = 7;
+  optional string description = 8;
+}
+
+message ListMenuItemsRequest {}
+message ListMenuItemsResponse { repeated MenuItemData items = 1; }
+message CreateMenuItemRequest { MenuItemData item = 1; string user_id = 2; }
+message UpdateMenuItemRequest { MenuItemData item = 1; string user_id = 2; }
+message MenuItemResponse { MenuItemData item = 1; }
+message DeleteMenuItemRequest { string id = 1; string user_id = 2; }
+message DeleteMenuItemResponse { bool success = 1; }
+message ReorderMenuItemsRequest {
+  string parent_id = 1;
+  repeated string menu_ids = 2;
+  string user_id = 3;
+}
+message ReorderMenuItemsResponse { bool success = 1; }
+
+message GetResourceDefaultViewRequest { string resource_id = 1; }
+message SetResourceDefaultViewRequest { string resource_id = 1; string action_id = 2; string user_id = 3; }
+message ResourceDefaultViewResponse { string action_id = 1; }
 
 // MenuService: retrieve hierarchical menu for a user
 service MenuService {
@@ -39,4 +77,11 @@ service MenuService {
   // Req example: { "user_id": "uuid" }
   // Res example: { "super_menus": [ { "name":"...", "menus": [...] } ] }
   rpc GetSuperMenus (GetSuperMenusRequest) returns (GetSuperMenusResponse) {}
+  rpc ListMenuItems (ListMenuItemsRequest) returns (ListMenuItemsResponse) {}
+  rpc CreateMenuItem (CreateMenuItemRequest) returns (MenuItemResponse) {}
+  rpc UpdateMenuItem (UpdateMenuItemRequest) returns (MenuItemResponse) {}
+  rpc DeleteMenuItem (DeleteMenuItemRequest) returns (DeleteMenuItemResponse) {}
+  rpc ReorderMenuItems (ReorderMenuItemsRequest) returns (ReorderMenuItemsResponse) {}
+  rpc GetResourceDefaultView (GetResourceDefaultViewRequest) returns (ResourceDefaultViewResponse) {}
+  rpc SetResourceDefaultView (SetResourceDefaultViewRequest) returns (ResourceDefaultViewResponse) {}
 }

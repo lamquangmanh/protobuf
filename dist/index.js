@@ -14,6 +14,9 @@ export * from './proto/base/v1/base.js';
 // error/v1/error
 export * from './proto/error/v1/error.js';
 
+// game/v1/game
+export * from './proto/game/v1/game.js';
+
 // menu/v1/menu
 export * from './proto/menu/v1/menu.js';
 
@@ -32,8 +35,8 @@ export * from './proto/resource/v1/resource.js';
 // role/v1/role
 export * from './proto/role/v1/role.js';
 
-// user_role/v1/user_role
-export * from './proto/user_role/v1/user_role.js';
-
 // user/v1/user
 export * from './proto/user/v1/user.js';
+
+// user_role/v1/user_role
+export * from './proto/user_role/v1/user_role.js';

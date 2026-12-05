@@ -1,0 +1,148 @@
+syntax = "proto3";
+
+package proto.game.v1;
+
+option go_package = "go-api/pkg/api/gamepb;gamepb";
+
+// Service errors use gRPC status codes: InvalidArgument, NotFound,
+// AlreadyExists, Aborted (stale revision), FailedPrecondition,
+// Unavailable (build preflight), and Internal.
+service GameService {
+  rpc ListPublicGames(ListPublicGamesRequest) returns (ListPublicGamesResponse);
+  rpc GetPublicGame(GetPublicGameRequest) returns (GetPublicGameResponse);
+  rpc ListAdminGames(ListAdminGamesRequest) returns (ListAdminGamesResponse);
+  rpc GetAdminGame(GetAdminGameRequest) returns (GetAdminGameResponse);
+  rpc CreateGame(CreateGameRequest) returns (CreateGameResponse);
+  rpc UpdateGame(UpdateGameRequest) returns (UpdateGameResponse);
+  rpc SetGamePublication(SetGamePublicationRequest) returns (SetGamePublicationResponse);
+  rpc DeleteGame(DeleteGameRequest) returns (DeleteGameResponse);
+}
+
+enum GameStatus {
+  GAME_STATUS_UNSPECIFIED = 0;
+  GAME_STATUS_DRAFT = 1;
+  GAME_STATUS_PUBLISHED = 2;
+}
+
+message GamePageRequest {
+  optional int32 page = 1;
+  optional int32 limit = 2;
+  string search = 3;
+}
+
+message GamePageResponse {
+  int32 page = 1;
+  int32 limit = 2;
+  int64 total_items = 3;
+}
+
+message PublicGame {
+  string name = 1;
+  string slug = 2;
+  string summary = 3;
+  string cover_url = 4;
+}
+
+message PublicGameDetail {
+  PublicGame game = 1;
+  string frame_url = 2;
+  bool mobile_supported = 3;
+}
+
+message AdminGame {
+  string game_id = 1;
+  string name = 2;
+  string slug = 3;
+  string summary = 4;
+  string build_key = 5;
+  int32 display_order = 6;
+  GameStatus status = 7;
+  int64 revision = 8;
+  string created_at = 9;
+  string created_user_id = 10;
+  string updated_at = 11;
+  string updated_user_id = 12;
+}
+
+message ListPublicGamesRequest {
+  GamePageRequest pagination = 1;
+}
+
+message ListPublicGamesResponse {
+  repeated PublicGame games = 1;
+  GamePageResponse pagination = 2;
+}
+
+message GetPublicGameRequest {
+  string slug = 1;
+}
+
+message GetPublicGameResponse {
+  PublicGameDetail game = 1;
+}
+
+message ListAdminGamesRequest {
+  GamePageRequest pagination = 1;
+  GameStatus status = 2;
+}
+
+message ListAdminGamesResponse {
+  repeated AdminGame games = 1;
+  GamePageResponse pagination = 2;
+}
+
+message GetAdminGameRequest {
+  string game_id = 1;
+}
+
+message GetAdminGameResponse {
+  AdminGame game = 1;
+}
+
+message CreateGameRequest {
+  string name = 1;
+  string slug = 2;
+  string summary = 3;
+  string build_key = 4;
+  int32 display_order = 5;
+  string actor_id = 6;
+}
+
+message CreateGameResponse {
+  AdminGame game = 1;
+}
+
+message UpdateGameRequest {
+  string game_id = 1;
+  int64 expected_revision = 2;
+  string name = 3;
+  string summary = 4;
+  string build_key = 5;
+  int32 display_order = 6;
+  string actor_id = 7;
+}
+
+message UpdateGameResponse {
+  AdminGame game = 1;
+}
+
+message SetGamePublicationRequest {
+  string game_id = 1;
+  int64 expected_revision = 2;
+  GameStatus target_status = 3;
+  string actor_id = 4;
+}
+
+message SetGamePublicationResponse {
+  AdminGame game = 1;
+}
+
+message DeleteGameRequest {
+  string game_id = 1;
+  int64 expected_revision = 2;
+  string actor_id = 3;
+}
+
+message DeleteGameResponse {
+  bool success = 1;
+}

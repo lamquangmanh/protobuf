@@ -41,6 +41,80 @@ export interface GetSuperMenusRequest {
 
 export interface GetSuperMenusResponse {
   superMenus: SuperMenu[];
+  tree: MenuTreeNode[];
+}
+
+export interface MenuTreeNode {
+  id: string;
+  name: string;
+  url: string;
+  icon: string;
+  children: MenuTreeNode[];
+}
+
+export interface MenuItemData {
+  id: string;
+  parentId: string;
+  name: string;
+  icon: string;
+  resourceId: string;
+  order: number;
+  active: boolean;
+  description?: string | undefined;
+}
+
+export interface ListMenuItemsRequest {
+}
+
+export interface ListMenuItemsResponse {
+  items: MenuItemData[];
+}
+
+export interface CreateMenuItemRequest {
+  item: MenuItemData | undefined;
+  userId: string;
+}
+
+export interface UpdateMenuItemRequest {
+  item: MenuItemData | undefined;
+  userId: string;
+}
+
+export interface MenuItemResponse {
+  item: MenuItemData | undefined;
+}
+
+export interface DeleteMenuItemRequest {
+  id: string;
+  userId: string;
+}
+
+export interface DeleteMenuItemResponse {
+  success: boolean;
+}
+
+export interface ReorderMenuItemsRequest {
+  parentId: string;
+  menuIds: string[];
+  userId: string;
+}
+
+export interface ReorderMenuItemsResponse {
+  success: boolean;
+}
+
+export interface GetResourceDefaultViewRequest {
+  resourceId: string;
+}
+
+export interface SetResourceDefaultViewRequest {
+  resourceId: string;
+  actionId: string;
+  userId: string;
+}
+
+export interface ResourceDefaultViewResponse {
+  actionId: string;
 }
 
 function createBaseSubMenu(): SubMenu {
@@ -410,13 +484,16 @@ export const GetSuperMenusRequest: MessageFns<GetSuperMenusRequest> = {
 };
 
 function createBaseGetSuperMenusResponse(): GetSuperMenusResponse {
-  return { superMenus: [] };
+  return { superMenus: [], tree: [] };
 }
 
 export const GetSuperMenusResponse: MessageFns<GetSuperMenusResponse> = {
   encode(message: GetSuperMenusResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
     for (const v of message.superMenus) {
       SuperMenu.encode(v!, writer.uint32(10).fork()).join();
+    }
+    for (const v of message.tree) {
+      MenuTreeNode.encode(v!, writer.uint32(18).fork()).join();
     }
     return writer;
   },
@@ -436,6 +513,14 @@ export const GetSuperMenusResponse: MessageFns<GetSuperMenusResponse> = {
           message.superMenus.push(SuperMenu.decode(reader, reader.uint32()));
           continue;
         }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.tree.push(MenuTreeNode.decode(reader, reader.uint32()));
+          continue;
+        }
       }
       if ((tag & 7) === 4 || tag === 0) {
         break;
@@ -450,6 +535,7 @@ export const GetSuperMenusResponse: MessageFns<GetSuperMenusResponse> = {
       superMenus: globalThis.Array.isArray(object?.superMenus)
         ? object.superMenus.map((e: any) => SuperMenu.fromJSON(e))
         : [],
+      tree: globalThis.Array.isArray(object?.tree) ? object.tree.map((e: any) => MenuTreeNode.fromJSON(e)) : [],
     };
   },
 
@@ -457,6 +543,9 @@ export const GetSuperMenusResponse: MessageFns<GetSuperMenusResponse> = {
     const obj: any = {};
     if (message.superMenus?.length) {
       obj.superMenus = message.superMenus.map((e) => SuperMenu.toJSON(e));
+    }
+    if (message.tree?.length) {
+      obj.tree = message.tree.map((e) => MenuTreeNode.toJSON(e));
     }
     return obj;
   },
@@ -467,6 +556,1120 @@ export const GetSuperMenusResponse: MessageFns<GetSuperMenusResponse> = {
   fromPartial<I extends Exact<DeepPartial<GetSuperMenusResponse>, I>>(object: I): GetSuperMenusResponse {
     const message = createBaseGetSuperMenusResponse();
     message.superMenus = object.superMenus?.map((e) => SuperMenu.fromPartial(e)) || [];
+    message.tree = object.tree?.map((e) => MenuTreeNode.fromPartial(e)) || [];
+    return message;
+  },
+};
+
+function createBaseMenuTreeNode(): MenuTreeNode {
+  return { id: "", name: "", url: "", icon: "", children: [] };
+}
+
+export const MenuTreeNode: MessageFns<MenuTreeNode> = {
+  encode(message: MenuTreeNode, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.id !== "") {
+      writer.uint32(10).string(message.id);
+    }
+    if (message.name !== "") {
+      writer.uint32(18).string(message.name);
+    }
+    if (message.url !== "") {
+      writer.uint32(26).string(message.url);
+    }
+    if (message.icon !== "") {
+      writer.uint32(34).string(message.icon);
+    }
+    for (const v of message.children) {
+      MenuTreeNode.encode(v!, writer.uint32(42).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): MenuTreeNode {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseMenuTreeNode();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.id = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.name = reader.string();
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.url = reader.string();
+          continue;
+        }
+        case 4: {
+          if (tag !== 34) {
+            break;
+          }
+
+          message.icon = reader.string();
+          continue;
+        }
+        case 5: {
+          if (tag !== 42) {
+            break;
+          }
+
+          message.children.push(MenuTreeNode.decode(reader, reader.uint32()));
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): MenuTreeNode {
+    return {
+      id: isSet(object.id) ? globalThis.String(object.id) : "",
+      name: isSet(object.name) ? globalThis.String(object.name) : "",
+      url: isSet(object.url) ? globalThis.String(object.url) : "",
+      icon: isSet(object.icon) ? globalThis.String(object.icon) : "",
+      children: globalThis.Array.isArray(object?.children)
+        ? object.children.map((e: any) => MenuTreeNode.fromJSON(e))
+        : [],
+    };
+  },
+
+  toJSON(message: MenuTreeNode): unknown {
+    const obj: any = {};
+    if (message.id !== "") {
+      obj.id = message.id;
+    }
+    if (message.name !== "") {
+      obj.name = message.name;
+    }
+    if (message.url !== "") {
+      obj.url = message.url;
+    }
+    if (message.icon !== "") {
+      obj.icon = message.icon;
+    }
+    if (message.children?.length) {
+      obj.children = message.children.map((e) => MenuTreeNode.toJSON(e));
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<MenuTreeNode>, I>>(base?: I): MenuTreeNode {
+    return MenuTreeNode.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<MenuTreeNode>, I>>(object: I): MenuTreeNode {
+    const message = createBaseMenuTreeNode();
+    message.id = object.id ?? "";
+    message.name = object.name ?? "";
+    message.url = object.url ?? "";
+    message.icon = object.icon ?? "";
+    message.children = object.children?.map((e) => MenuTreeNode.fromPartial(e)) || [];
+    return message;
+  },
+};
+
+function createBaseMenuItemData(): MenuItemData {
+  return { id: "", parentId: "", name: "", icon: "", resourceId: "", order: 0, active: false, description: undefined };
+}
+
+export const MenuItemData: MessageFns<MenuItemData> = {
+  encode(message: MenuItemData, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.id !== "") {
+      writer.uint32(10).string(message.id);
+    }
+    if (message.parentId !== "") {
+      writer.uint32(18).string(message.parentId);
+    }
+    if (message.name !== "") {
+      writer.uint32(26).string(message.name);
+    }
+    if (message.icon !== "") {
+      writer.uint32(34).string(message.icon);
+    }
+    if (message.resourceId !== "") {
+      writer.uint32(42).string(message.resourceId);
+    }
+    if (message.order !== 0) {
+      writer.uint32(48).int32(message.order);
+    }
+    if (message.active !== false) {
+      writer.uint32(56).bool(message.active);
+    }
+    if (message.description !== undefined) {
+      writer.uint32(66).string(message.description);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): MenuItemData {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseMenuItemData();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.id = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.parentId = reader.string();
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.name = reader.string();
+          continue;
+        }
+        case 4: {
+          if (tag !== 34) {
+            break;
+          }
+
+          message.icon = reader.string();
+          continue;
+        }
+        case 5: {
+          if (tag !== 42) {
+            break;
+          }
+
+          message.resourceId = reader.string();
+          continue;
+        }
+        case 6: {
+          if (tag !== 48) {
+            break;
+          }
+
+          message.order = reader.int32();
+          continue;
+        }
+        case 7: {
+          if (tag !== 56) {
+            break;
+          }
+
+          message.active = reader.bool();
+          continue;
+        }
+        case 8: {
+          if (tag !== 66) {
+            break;
+          }
+
+          message.description = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): MenuItemData {
+    return {
+      id: isSet(object.id) ? globalThis.String(object.id) : "",
+      parentId: isSet(object.parentId) ? globalThis.String(object.parentId) : "",
+      name: isSet(object.name) ? globalThis.String(object.name) : "",
+      icon: isSet(object.icon) ? globalThis.String(object.icon) : "",
+      resourceId: isSet(object.resourceId) ? globalThis.String(object.resourceId) : "",
+      order: isSet(object.order) ? globalThis.Number(object.order) : 0,
+      active: isSet(object.active) ? globalThis.Boolean(object.active) : false,
+      description: isSet(object.description) ? globalThis.String(object.description) : undefined,
+    };
+  },
+
+  toJSON(message: MenuItemData): unknown {
+    const obj: any = {};
+    if (message.id !== "") {
+      obj.id = message.id;
+    }
+    if (message.parentId !== "") {
+      obj.parentId = message.parentId;
+    }
+    if (message.name !== "") {
+      obj.name = message.name;
+    }
+    if (message.icon !== "") {
+      obj.icon = message.icon;
+    }
+    if (message.resourceId !== "") {
+      obj.resourceId = message.resourceId;
+    }
+    if (message.order !== 0) {
+      obj.order = Math.round(message.order);
+    }
+    if (message.active !== false) {
+      obj.active = message.active;
+    }
+    if (message.description !== undefined) {
+      obj.description = message.description;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<MenuItemData>, I>>(base?: I): MenuItemData {
+    return MenuItemData.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<MenuItemData>, I>>(object: I): MenuItemData {
+    const message = createBaseMenuItemData();
+    message.id = object.id ?? "";
+    message.parentId = object.parentId ?? "";
+    message.name = object.name ?? "";
+    message.icon = object.icon ?? "";
+    message.resourceId = object.resourceId ?? "";
+    message.order = object.order ?? 0;
+    message.active = object.active ?? false;
+    message.description = object.description ?? undefined;
+    return message;
+  },
+};
+
+function createBaseListMenuItemsRequest(): ListMenuItemsRequest {
+  return {};
+}
+
+export const ListMenuItemsRequest: MessageFns<ListMenuItemsRequest> = {
+  encode(_: ListMenuItemsRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): ListMenuItemsRequest {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseListMenuItemsRequest();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(_: any): ListMenuItemsRequest {
+    return {};
+  },
+
+  toJSON(_: ListMenuItemsRequest): unknown {
+    const obj: any = {};
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<ListMenuItemsRequest>, I>>(base?: I): ListMenuItemsRequest {
+    return ListMenuItemsRequest.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<ListMenuItemsRequest>, I>>(_: I): ListMenuItemsRequest {
+    const message = createBaseListMenuItemsRequest();
+    return message;
+  },
+};
+
+function createBaseListMenuItemsResponse(): ListMenuItemsResponse {
+  return { items: [] };
+}
+
+export const ListMenuItemsResponse: MessageFns<ListMenuItemsResponse> = {
+  encode(message: ListMenuItemsResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    for (const v of message.items) {
+      MenuItemData.encode(v!, writer.uint32(10).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): ListMenuItemsResponse {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseListMenuItemsResponse();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.items.push(MenuItemData.decode(reader, reader.uint32()));
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): ListMenuItemsResponse {
+    return {
+      items: globalThis.Array.isArray(object?.items) ? object.items.map((e: any) => MenuItemData.fromJSON(e)) : [],
+    };
+  },
+
+  toJSON(message: ListMenuItemsResponse): unknown {
+    const obj: any = {};
+    if (message.items?.length) {
+      obj.items = message.items.map((e) => MenuItemData.toJSON(e));
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<ListMenuItemsResponse>, I>>(base?: I): ListMenuItemsResponse {
+    return ListMenuItemsResponse.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<ListMenuItemsResponse>, I>>(object: I): ListMenuItemsResponse {
+    const message = createBaseListMenuItemsResponse();
+    message.items = object.items?.map((e) => MenuItemData.fromPartial(e)) || [];
+    return message;
+  },
+};
+
+function createBaseCreateMenuItemRequest(): CreateMenuItemRequest {
+  return { item: undefined, userId: "" };
+}
+
+export const CreateMenuItemRequest: MessageFns<CreateMenuItemRequest> = {
+  encode(message: CreateMenuItemRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.item !== undefined) {
+      MenuItemData.encode(message.item, writer.uint32(10).fork()).join();
+    }
+    if (message.userId !== "") {
+      writer.uint32(18).string(message.userId);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): CreateMenuItemRequest {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseCreateMenuItemRequest();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.item = MenuItemData.decode(reader, reader.uint32());
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.userId = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): CreateMenuItemRequest {
+    return {
+      item: isSet(object.item) ? MenuItemData.fromJSON(object.item) : undefined,
+      userId: isSet(object.userId) ? globalThis.String(object.userId) : "",
+    };
+  },
+
+  toJSON(message: CreateMenuItemRequest): unknown {
+    const obj: any = {};
+    if (message.item !== undefined) {
+      obj.item = MenuItemData.toJSON(message.item);
+    }
+    if (message.userId !== "") {
+      obj.userId = message.userId;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<CreateMenuItemRequest>, I>>(base?: I): CreateMenuItemRequest {
+    return CreateMenuItemRequest.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<CreateMenuItemRequest>, I>>(object: I): CreateMenuItemRequest {
+    const message = createBaseCreateMenuItemRequest();
+    message.item = (object.item !== undefined && object.item !== null)
+      ? MenuItemData.fromPartial(object.item)
+      : undefined;
+    message.userId = object.userId ?? "";
+    return message;
+  },
+};
+
+function createBaseUpdateMenuItemRequest(): UpdateMenuItemRequest {
+  return { item: undefined, userId: "" };
+}
+
+export const UpdateMenuItemRequest: MessageFns<UpdateMenuItemRequest> = {
+  encode(message: UpdateMenuItemRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.item !== undefined) {
+      MenuItemData.encode(message.item, writer.uint32(10).fork()).join();
+    }
+    if (message.userId !== "") {
+      writer.uint32(18).string(message.userId);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): UpdateMenuItemRequest {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseUpdateMenuItemRequest();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.item = MenuItemData.decode(reader, reader.uint32());
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.userId = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): UpdateMenuItemRequest {
+    return {
+      item: isSet(object.item) ? MenuItemData.fromJSON(object.item) : undefined,
+      userId: isSet(object.userId) ? globalThis.String(object.userId) : "",
+    };
+  },
+
+  toJSON(message: UpdateMenuItemRequest): unknown {
+    const obj: any = {};
+    if (message.item !== undefined) {
+      obj.item = MenuItemData.toJSON(message.item);
+    }
+    if (message.userId !== "") {
+      obj.userId = message.userId;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<UpdateMenuItemRequest>, I>>(base?: I): UpdateMenuItemRequest {
+    return UpdateMenuItemRequest.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<UpdateMenuItemRequest>, I>>(object: I): UpdateMenuItemRequest {
+    const message = createBaseUpdateMenuItemRequest();
+    message.item = (object.item !== undefined && object.item !== null)
+      ? MenuItemData.fromPartial(object.item)
+      : undefined;
+    message.userId = object.userId ?? "";
+    return message;
+  },
+};
+
+function createBaseMenuItemResponse(): MenuItemResponse {
+  return { item: undefined };
+}
+
+export const MenuItemResponse: MessageFns<MenuItemResponse> = {
+  encode(message: MenuItemResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.item !== undefined) {
+      MenuItemData.encode(message.item, writer.uint32(10).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): MenuItemResponse {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseMenuItemResponse();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.item = MenuItemData.decode(reader, reader.uint32());
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): MenuItemResponse {
+    return { item: isSet(object.item) ? MenuItemData.fromJSON(object.item) : undefined };
+  },
+
+  toJSON(message: MenuItemResponse): unknown {
+    const obj: any = {};
+    if (message.item !== undefined) {
+      obj.item = MenuItemData.toJSON(message.item);
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<MenuItemResponse>, I>>(base?: I): MenuItemResponse {
+    return MenuItemResponse.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<MenuItemResponse>, I>>(object: I): MenuItemResponse {
+    const message = createBaseMenuItemResponse();
+    message.item = (object.item !== undefined && object.item !== null)
+      ? MenuItemData.fromPartial(object.item)
+      : undefined;
+    return message;
+  },
+};
+
+function createBaseDeleteMenuItemRequest(): DeleteMenuItemRequest {
+  return { id: "", userId: "" };
+}
+
+export const DeleteMenuItemRequest: MessageFns<DeleteMenuItemRequest> = {
+  encode(message: DeleteMenuItemRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.id !== "") {
+      writer.uint32(10).string(message.id);
+    }
+    if (message.userId !== "") {
+      writer.uint32(18).string(message.userId);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): DeleteMenuItemRequest {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseDeleteMenuItemRequest();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.id = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.userId = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): DeleteMenuItemRequest {
+    return {
+      id: isSet(object.id) ? globalThis.String(object.id) : "",
+      userId: isSet(object.userId) ? globalThis.String(object.userId) : "",
+    };
+  },
+
+  toJSON(message: DeleteMenuItemRequest): unknown {
+    const obj: any = {};
+    if (message.id !== "") {
+      obj.id = message.id;
+    }
+    if (message.userId !== "") {
+      obj.userId = message.userId;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<DeleteMenuItemRequest>, I>>(base?: I): DeleteMenuItemRequest {
+    return DeleteMenuItemRequest.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<DeleteMenuItemRequest>, I>>(object: I): DeleteMenuItemRequest {
+    const message = createBaseDeleteMenuItemRequest();
+    message.id = object.id ?? "";
+    message.userId = object.userId ?? "";
+    return message;
+  },
+};
+
+function createBaseDeleteMenuItemResponse(): DeleteMenuItemResponse {
+  return { success: false };
+}
+
+export const DeleteMenuItemResponse: MessageFns<DeleteMenuItemResponse> = {
+  encode(message: DeleteMenuItemResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.success !== false) {
+      writer.uint32(8).bool(message.success);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): DeleteMenuItemResponse {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseDeleteMenuItemResponse();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.success = reader.bool();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): DeleteMenuItemResponse {
+    return { success: isSet(object.success) ? globalThis.Boolean(object.success) : false };
+  },
+
+  toJSON(message: DeleteMenuItemResponse): unknown {
+    const obj: any = {};
+    if (message.success !== false) {
+      obj.success = message.success;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<DeleteMenuItemResponse>, I>>(base?: I): DeleteMenuItemResponse {
+    return DeleteMenuItemResponse.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<DeleteMenuItemResponse>, I>>(object: I): DeleteMenuItemResponse {
+    const message = createBaseDeleteMenuItemResponse();
+    message.success = object.success ?? false;
+    return message;
+  },
+};
+
+function createBaseReorderMenuItemsRequest(): ReorderMenuItemsRequest {
+  return { parentId: "", menuIds: [], userId: "" };
+}
+
+export const ReorderMenuItemsRequest: MessageFns<ReorderMenuItemsRequest> = {
+  encode(message: ReorderMenuItemsRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.parentId !== "") {
+      writer.uint32(10).string(message.parentId);
+    }
+    for (const v of message.menuIds) {
+      writer.uint32(18).string(v!);
+    }
+    if (message.userId !== "") {
+      writer.uint32(26).string(message.userId);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): ReorderMenuItemsRequest {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseReorderMenuItemsRequest();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.parentId = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.menuIds.push(reader.string());
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.userId = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): ReorderMenuItemsRequest {
+    return {
+      parentId: isSet(object.parentId) ? globalThis.String(object.parentId) : "",
+      menuIds: globalThis.Array.isArray(object?.menuIds) ? object.menuIds.map((e: any) => globalThis.String(e)) : [],
+      userId: isSet(object.userId) ? globalThis.String(object.userId) : "",
+    };
+  },
+
+  toJSON(message: ReorderMenuItemsRequest): unknown {
+    const obj: any = {};
+    if (message.parentId !== "") {
+      obj.parentId = message.parentId;
+    }
+    if (message.menuIds?.length) {
+      obj.menuIds = message.menuIds;
+    }
+    if (message.userId !== "") {
+      obj.userId = message.userId;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<ReorderMenuItemsRequest>, I>>(base?: I): ReorderMenuItemsRequest {
+    return ReorderMenuItemsRequest.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<ReorderMenuItemsRequest>, I>>(object: I): ReorderMenuItemsRequest {
+    const message = createBaseReorderMenuItemsRequest();
+    message.parentId = object.parentId ?? "";
+    message.menuIds = object.menuIds?.map((e) => e) || [];
+    message.userId = object.userId ?? "";
+    return message;
+  },
+};
+
+function createBaseReorderMenuItemsResponse(): ReorderMenuItemsResponse {
+  return { success: false };
+}
+
+export const ReorderMenuItemsResponse: MessageFns<ReorderMenuItemsResponse> = {
+  encode(message: ReorderMenuItemsResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.success !== false) {
+      writer.uint32(8).bool(message.success);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): ReorderMenuItemsResponse {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseReorderMenuItemsResponse();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.success = reader.bool();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): ReorderMenuItemsResponse {
+    return { success: isSet(object.success) ? globalThis.Boolean(object.success) : false };
+  },
+
+  toJSON(message: ReorderMenuItemsResponse): unknown {
+    const obj: any = {};
+    if (message.success !== false) {
+      obj.success = message.success;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<ReorderMenuItemsResponse>, I>>(base?: I): ReorderMenuItemsResponse {
+    return ReorderMenuItemsResponse.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<ReorderMenuItemsResponse>, I>>(object: I): ReorderMenuItemsResponse {
+    const message = createBaseReorderMenuItemsResponse();
+    message.success = object.success ?? false;
+    return message;
+  },
+};
+
+function createBaseGetResourceDefaultViewRequest(): GetResourceDefaultViewRequest {
+  return { resourceId: "" };
+}
+
+export const GetResourceDefaultViewRequest: MessageFns<GetResourceDefaultViewRequest> = {
+  encode(message: GetResourceDefaultViewRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.resourceId !== "") {
+      writer.uint32(10).string(message.resourceId);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): GetResourceDefaultViewRequest {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseGetResourceDefaultViewRequest();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.resourceId = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): GetResourceDefaultViewRequest {
+    return { resourceId: isSet(object.resourceId) ? globalThis.String(object.resourceId) : "" };
+  },
+
+  toJSON(message: GetResourceDefaultViewRequest): unknown {
+    const obj: any = {};
+    if (message.resourceId !== "") {
+      obj.resourceId = message.resourceId;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<GetResourceDefaultViewRequest>, I>>(base?: I): GetResourceDefaultViewRequest {
+    return GetResourceDefaultViewRequest.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<GetResourceDefaultViewRequest>, I>>(
+    object: I,
+  ): GetResourceDefaultViewRequest {
+    const message = createBaseGetResourceDefaultViewRequest();
+    message.resourceId = object.resourceId ?? "";
+    return message;
+  },
+};
+
+function createBaseSetResourceDefaultViewRequest(): SetResourceDefaultViewRequest {
+  return { resourceId: "", actionId: "", userId: "" };
+}
+
+export const SetResourceDefaultViewRequest: MessageFns<SetResourceDefaultViewRequest> = {
+  encode(message: SetResourceDefaultViewRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.resourceId !== "") {
+      writer.uint32(10).string(message.resourceId);
+    }
+    if (message.actionId !== "") {
+      writer.uint32(18).string(message.actionId);
+    }
+    if (message.userId !== "") {
+      writer.uint32(26).string(message.userId);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): SetResourceDefaultViewRequest {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseSetResourceDefaultViewRequest();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.resourceId = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.actionId = reader.string();
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.userId = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): SetResourceDefaultViewRequest {
+    return {
+      resourceId: isSet(object.resourceId) ? globalThis.String(object.resourceId) : "",
+      actionId: isSet(object.actionId) ? globalThis.String(object.actionId) : "",
+      userId: isSet(object.userId) ? globalThis.String(object.userId) : "",
+    };
+  },
+
+  toJSON(message: SetResourceDefaultViewRequest): unknown {
+    const obj: any = {};
+    if (message.resourceId !== "") {
+      obj.resourceId = message.resourceId;
+    }
+    if (message.actionId !== "") {
+      obj.actionId = message.actionId;
+    }
+    if (message.userId !== "") {
+      obj.userId = message.userId;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<SetResourceDefaultViewRequest>, I>>(base?: I): SetResourceDefaultViewRequest {
+    return SetResourceDefaultViewRequest.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<SetResourceDefaultViewRequest>, I>>(
+    object: I,
+  ): SetResourceDefaultViewRequest {
+    const message = createBaseSetResourceDefaultViewRequest();
+    message.resourceId = object.resourceId ?? "";
+    message.actionId = object.actionId ?? "";
+    message.userId = object.userId ?? "";
+    return message;
+  },
+};
+
+function createBaseResourceDefaultViewResponse(): ResourceDefaultViewResponse {
+  return { actionId: "" };
+}
+
+export const ResourceDefaultViewResponse: MessageFns<ResourceDefaultViewResponse> = {
+  encode(message: ResourceDefaultViewResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.actionId !== "") {
+      writer.uint32(10).string(message.actionId);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): ResourceDefaultViewResponse {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseResourceDefaultViewResponse();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.actionId = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): ResourceDefaultViewResponse {
+    return { actionId: isSet(object.actionId) ? globalThis.String(object.actionId) : "" };
+  },
+
+  toJSON(message: ResourceDefaultViewResponse): unknown {
+    const obj: any = {};
+    if (message.actionId !== "") {
+      obj.actionId = message.actionId;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<ResourceDefaultViewResponse>, I>>(base?: I): ResourceDefaultViewResponse {
+    return ResourceDefaultViewResponse.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<ResourceDefaultViewResponse>, I>>(object: I): ResourceDefaultViewResponse {
+    const message = createBaseResourceDefaultViewResponse();
+    message.actionId = object.actionId ?? "";
     return message;
   },
 };
@@ -479,6 +1682,13 @@ export interface MenuService {
    * Res example: { "super_menus": [ { "name":"...", "menus": [...] } ] }
    */
   GetSuperMenus(request: GetSuperMenusRequest): Promise<GetSuperMenusResponse>;
+  ListMenuItems(request: ListMenuItemsRequest): Promise<ListMenuItemsResponse>;
+  CreateMenuItem(request: CreateMenuItemRequest): Promise<MenuItemResponse>;
+  UpdateMenuItem(request: UpdateMenuItemRequest): Promise<MenuItemResponse>;
+  DeleteMenuItem(request: DeleteMenuItemRequest): Promise<DeleteMenuItemResponse>;
+  ReorderMenuItems(request: ReorderMenuItemsRequest): Promise<ReorderMenuItemsResponse>;
+  GetResourceDefaultView(request: GetResourceDefaultViewRequest): Promise<ResourceDefaultViewResponse>;
+  SetResourceDefaultView(request: SetResourceDefaultViewRequest): Promise<ResourceDefaultViewResponse>;
 }
 
 export const MenuServiceServiceName = "proto.menu.v1.MenuService";
@@ -489,11 +1699,60 @@ export class MenuServiceClientImpl implements MenuService {
     this.service = opts?.service || MenuServiceServiceName;
     this.rpc = rpc;
     this.GetSuperMenus = this.GetSuperMenus.bind(this);
+    this.ListMenuItems = this.ListMenuItems.bind(this);
+    this.CreateMenuItem = this.CreateMenuItem.bind(this);
+    this.UpdateMenuItem = this.UpdateMenuItem.bind(this);
+    this.DeleteMenuItem = this.DeleteMenuItem.bind(this);
+    this.ReorderMenuItems = this.ReorderMenuItems.bind(this);
+    this.GetResourceDefaultView = this.GetResourceDefaultView.bind(this);
+    this.SetResourceDefaultView = this.SetResourceDefaultView.bind(this);
   }
   GetSuperMenus(request: GetSuperMenusRequest): Promise<GetSuperMenusResponse> {
     const data = GetSuperMenusRequest.encode(request).finish();
     const promise = this.rpc.request(this.service, "GetSuperMenus", data);
     return promise.then((data) => GetSuperMenusResponse.decode(new BinaryReader(data)));
+  }
+
+  ListMenuItems(request: ListMenuItemsRequest): Promise<ListMenuItemsResponse> {
+    const data = ListMenuItemsRequest.encode(request).finish();
+    const promise = this.rpc.request(this.service, "ListMenuItems", data);
+    return promise.then((data) => ListMenuItemsResponse.decode(new BinaryReader(data)));
+  }
+
+  CreateMenuItem(request: CreateMenuItemRequest): Promise<MenuItemResponse> {
+    const data = CreateMenuItemRequest.encode(request).finish();
+    const promise = this.rpc.request(this.service, "CreateMenuItem", data);
+    return promise.then((data) => MenuItemResponse.decode(new BinaryReader(data)));
+  }
+
+  UpdateMenuItem(request: UpdateMenuItemRequest): Promise<MenuItemResponse> {
+    const data = UpdateMenuItemRequest.encode(request).finish();
+    const promise = this.rpc.request(this.service, "UpdateMenuItem", data);
+    return promise.then((data) => MenuItemResponse.decode(new BinaryReader(data)));
+  }
+
+  DeleteMenuItem(request: DeleteMenuItemRequest): Promise<DeleteMenuItemResponse> {
+    const data = DeleteMenuItemRequest.encode(request).finish();
+    const promise = this.rpc.request(this.service, "DeleteMenuItem", data);
+    return promise.then((data) => DeleteMenuItemResponse.decode(new BinaryReader(data)));
+  }
+
+  ReorderMenuItems(request: ReorderMenuItemsRequest): Promise<ReorderMenuItemsResponse> {
+    const data = ReorderMenuItemsRequest.encode(request).finish();
+    const promise = this.rpc.request(this.service, "ReorderMenuItems", data);
+    return promise.then((data) => ReorderMenuItemsResponse.decode(new BinaryReader(data)));
+  }
+
+  GetResourceDefaultView(request: GetResourceDefaultViewRequest): Promise<ResourceDefaultViewResponse> {
+    const data = GetResourceDefaultViewRequest.encode(request).finish();
+    const promise = this.rpc.request(this.service, "GetResourceDefaultView", data);
+    return promise.then((data) => ResourceDefaultViewResponse.decode(new BinaryReader(data)));
+  }
+
+  SetResourceDefaultView(request: SetResourceDefaultViewRequest): Promise<ResourceDefaultViewResponse> {
+    const data = SetResourceDefaultViewRequest.encode(request).finish();
+    const promise = this.rpc.request(this.service, "SetResourceDefaultView", data);
+    return promise.then((data) => ResourceDefaultViewResponse.decode(new BinaryReader(data)));
   }
 }
 
