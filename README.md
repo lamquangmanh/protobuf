@@ -30,11 +30,12 @@ The public/admin game RPCs separate public fields from administrative
 audit/revision data. Menu reorder keeps existing RPC/field numbering and
 reuses `updateMenuItem` authorization at BFF.
 
+The existing menu RPCs that share response types have targeted Buf lint
+exceptions to preserve their generated API. New RPCs should use distinct
+response types named after the RPC.
+
 See [architecture](../ai/context/architecture.md) and
-[local runbook](../ai/context/local-development.md). Existing Buf response
-naming/reuse lint issues are recorded in
-[menu tasks](../ai/tasks/permission-based-menu/tasks.md); generation/build
-success is not a claim that the full lint baseline is clean.
+[local runbook](../ai/context/local-development.md).
 
 ## Directory layout
 

@@ -78,10 +78,19 @@ service MenuService {
   // Res example: { "super_menus": [ { "name":"...", "menus": [...] } ] }
   rpc GetSuperMenus (GetSuperMenusRequest) returns (GetSuperMenusResponse) {}
   rpc ListMenuItems (ListMenuItemsRequest) returns (ListMenuItemsResponse) {}
+  // These existing RPCs share response types for compatibility with generated clients.
+  // buf:lint:ignore RPC_REQUEST_RESPONSE_UNIQUE
+  // buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
   rpc CreateMenuItem (CreateMenuItemRequest) returns (MenuItemResponse) {}
+  // buf:lint:ignore RPC_REQUEST_RESPONSE_UNIQUE
+  // buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
   rpc UpdateMenuItem (UpdateMenuItemRequest) returns (MenuItemResponse) {}
   rpc DeleteMenuItem (DeleteMenuItemRequest) returns (DeleteMenuItemResponse) {}
   rpc ReorderMenuItems (ReorderMenuItemsRequest) returns (ReorderMenuItemsResponse) {}
+  // buf:lint:ignore RPC_REQUEST_RESPONSE_UNIQUE
+  // buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
   rpc GetResourceDefaultView (GetResourceDefaultViewRequest) returns (ResourceDefaultViewResponse) {}
+  // buf:lint:ignore RPC_REQUEST_RESPONSE_UNIQUE
+  // buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
   rpc SetResourceDefaultView (SetResourceDefaultViewRequest) returns (ResourceDefaultViewResponse) {}
 }
